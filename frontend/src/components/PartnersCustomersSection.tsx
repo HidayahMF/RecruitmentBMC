@@ -63,8 +63,8 @@ export function PartnersCustomersSection() {
     <section id="partners" className="partners-section border-y border-line bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[.28em] text-brand">Strategic partnerships</p>
-          <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight text-brand sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-[.28em] text-ink">Strategic partnerships</p>
+          <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight text-ink sm:text-4xl">
             Our Partners &amp; Customers
           </h2>
           <div className="mx-auto mt-4 h-0.5 w-10 bg-amber-500" />
@@ -72,15 +72,15 @@ export function PartnersCustomersSection() {
 
         <div className="mt-9 flex flex-wrap items-start justify-center gap-8 text-center sm:gap-14">
           <div>
-            <p className="text-2xl font-bold text-brand sm:text-3xl">13+</p>
+            <p className="text-2xl font-bold text-ink sm:text-3xl">13+</p>
             <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Mitra &amp; pelanggan</p>
           </div>
           <div>
-            <p className="text-2xl font-bold text-brand sm:text-3xl">4</p>
+            <p className="text-2xl font-bold text-ink sm:text-3xl">4</p>
             <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Kategori kerja sama</p>
           </div>
           <div>
-            <p className="text-2xl font-bold text-brand sm:text-3xl">OEM &amp; REM</p>
+            <p className="text-2xl font-bold text-ink sm:text-3xl">OEM &amp; REM</p>
             <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Cakupan pasar</p>
           </div>
         </div>
