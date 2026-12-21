@@ -8,11 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PartnersCustomersSection } from "@/components/PartnersCustomersSection";
 import logoWithText from "../assets/logobmcbg1.png";
 import logoMark from "../assets/logobmcnotext.png";
-import heroRobot from "../assets/bmc1.png";
-import companyBuilding from "../assets/bmc2company.png";
-import qualityMeasurement from "../assets/bmc3.png";
-import productionLine from "../assets/AxleAssyLine1.png";
-import assemblyLine from "../assets/BRAKEASSYLINE.png";
+import heroImage from "../assets/bmc2company.png";
 import "./index.css";
 
 const recruitment = {
@@ -68,15 +64,17 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero-pattern overflow-hidden text-white">
-          <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:py-28 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-32">
-            <div>
+        <section
+          className="hero-image relative flex min-h-[600px] items-center overflow-hidden text-white lg:min-h-[680px]"
+          style={{ backgroundImage: `linear-gradient(90deg, rgba(2, 23, 42, .92) 0%, rgba(2, 23, 42, .78) 36%, rgba(2, 23, 42, .3) 72%, rgba(2, 23, 42, .18) 100%), url(${heroImage})` }}
+        >
+          <div className="mx-auto w-full max-w-[1280px] px-5 py-20 lg:px-8 lg:py-32">
+            <div className="max-w-3xl">
               <p className="mb-6 text-sm font-semibold uppercase tracking-[.2em] text-blue-100">{recruitment.title}</p>
               <h1 className="editorial-title display-balance max-w-3xl text-[clamp(2.75rem,7vw,5rem)]">Bangun masa depan di industri manufaktur presisi.</h1>
               <p className="editorial-copy mt-7 text-blue-50">Temukan kesempatan untuk bertumbuh, berinovasi, dan berkontribusi bersama PT Braja Mukti Cakra.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg" className="bg-white text-brand hover:bg-blue-50"><a href="#recruitment">Apply Now <ArrowRight size={18} /></a></Button><Button asChild size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"><a href="#process">Cara Pengisian</a></Button></div>
             </div>
-            <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-2 shadow-2xl shadow-blue-950/20"><img src={heroRobot} alt="Robot otomasi di fasilitas manufaktur BMC" className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-xl object-cover" /><div className="absolute inset-2 rounded-xl bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" /><div className="relative flex min-h-[300px] flex-col justify-between p-6"><div className="flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-[.18em] text-blue-100">The Precision Value</span><span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_0_4px_rgba(167,243,208,.2)]" /></div><div><p className="max-w-sm text-3xl font-semibold leading-tight text-white">Your next chapter starts here.</p><p className="mt-4 max-w-sm text-sm leading-6 text-blue-50">BMC melayani kebutuhan komponen presisi untuk berbagai industri dengan fokus pada kualitas dan ketepatan waktu.</p></div><div className="flex items-center gap-2 text-sm font-medium text-blue-50"><span className="h-px w-10 bg-blue-200/70" /> Bekasi, Indonesia</div></div></div>
           </div>
         </section>
 
@@ -86,11 +84,7 @@ function App() {
           {showRecruitment ? <Card className="group mt-6 border-brand/20 bg-white transition hover:shadow-soft"><CardContent><div className="flex flex-col justify-between gap-6 md:flex-row md:items-start"><div><span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">{recruitment.status}</span><h3 className="mt-6 text-2xl font-semibold">{recruitment.title}</h3><p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{recruitment.description}</p></div><Button asChild className="shrink-0"><a href="#apply">Apply Now <ArrowRight size={16} /></a></Button></div><div className="mt-8 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4"><div><p className="text-xs text-muted">Posisi</p><p className="mt-1 font-medium">{recruitment.position}</p></div><div><p className="text-xs text-muted">Lokasi</p><p className="mt-1 font-medium">{recruitment.location}</p></div><div><p className="text-xs text-muted">Tanggal recruitment</p><p className="mt-1 font-medium">{recruitment.recruitmentDate}</p></div><div><p className="text-xs text-muted">Batas pengisian</p><p className="mt-1 font-medium">{recruitment.deadline}</p></div></div></CardContent></Card> : <p className="mt-8 rounded-xl border border-dashed border-line bg-white p-8 text-center text-sm text-muted">Batch yang dicari belum ditemukan.</p>}
         </section>
 
-        <section className="border-y border-line bg-white"><div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-8 lg:py-24"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">BMC at a glance</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Precision that moves industries.</h2><img src={companyBuilding} alt="Fasilitas PT Braja Mukti Cakra" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover" /></div><div className="max-w-reading"><p className="text-xl leading-9 text-ink">PT Braja Mukti Cakra (BMC) adalah perusahaan manufaktur komponen presisi yang melayani automotive OEM dan Replacement Market.</p><p className="mt-6 leading-8 text-muted">BMC juga melayani industri Heavy Equipment, Agribusiness, dan General Machining. Dengan pengalaman lebih dari 25 tahun, BMC berkomitmen memberikan kualitas yang konsisten, harga yang kompetitif, dan pengiriman tepat waktu untuk pasar domestik maupun global.</p><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand">Kunjungi website utama BMC <ArrowRight size={16} /></a></div></div></section>
-
-         <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-8 lg:py-28"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">Inside BMC</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Tempat kerja untuk terus berkembang.</h2></div><p className="max-w-md text-sm leading-7 text-muted">Kenali lingkungan manufaktur, proses produksi, dan budaya presisi yang menjadi bagian dari perjalanan karier di BMC.</p></div><div className="mt-10 grid gap-4 md:grid-cols-[1.15fr_.85fr]"><div className="group relative min-h-[360px] overflow-hidden rounded-xl"><img src={productionLine} alt="Production line BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-6 left-6 text-lg font-semibold text-white">Production excellence</p></div><div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1"><div className="group relative min-h-[172px] overflow-hidden rounded-xl"><img src={qualityMeasurement} alt="Quality measurement process BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-5 left-5 text-base font-semibold text-white">Quality and precision</p></div><div className="group relative min-h-[172px] overflow-hidden rounded-xl"><img src={assemblyLine} alt="Assembly line BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-5 left-5 text-base font-semibold text-white">Collaboration on the line</p></div></div></div></section>
-
-         <PartnersCustomersSection />
+          <PartnersCustomersSection />
        </main>
 
       <SiteFooter />
