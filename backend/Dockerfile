@@ -1,12 +1,13 @@
-FROM golang:1.23-alpine AS build
-WORKDIR /src
-COPY go.mod ./
-RUN go mod download
-COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+FROM node:22-alpine
 
-FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build /out/server /server
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY src ./src
+
+USER node
 EXPOSE 8080
-USER nonroot:nonroot
-ENTRYPOINT ["/server"]
+CMD ["node", "src/server.js"]

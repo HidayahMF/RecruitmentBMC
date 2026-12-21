@@ -13,7 +13,7 @@ Fondasi awal **Public Recruitment Website** PT Braja Mukti Cakra. Project ini me
 ├── docs/
 │   └── design.md
 ├── frontend/            # React + TypeScript + Vite + Tailwind + shadcn-style components
-├── backend/             # Go + Gin public API
+├── backend/             # Node.js + Express public API
 ├── deploy/
 │   ├── docker-compose.yml
 │   └── cloudflared-config.example.yml
@@ -24,8 +24,8 @@ Fondasi awal **Public Recruitment Website** PT Braja Mukti Cakra. Project ini me
 
 | Komponen | Teknologi |
 | --- | --- |
-| Backend | Go / Golang |
-| API framework | Gin |
+| Backend | Node.js 22 LTS / JavaScript ES Modules |
+| API framework | Express.js |
 | Frontend | React + TypeScript + Vite |
 | Styling | Tailwind CSS |
 | UI component | shadcn/ui pattern + Radix primitives |
@@ -49,12 +49,36 @@ Frontend tersedia di `http://localhost:5173`.
 
 ```bash
 cd backend
-go run ./cmd/server
+npm install
+npm run dev
 ```
 
 API tersedia di `http://localhost:8080` dan health check di `GET /healthz`.
 
-API belum diberi akses database secara default. Setelah credential SQL Server 27 tersedia, salin `.env.example` menjadi `.env` dan isi nilainya. Jangan commit credential ke repository.
+API belum menjalankan query database secara default. Setelah credential SQL Server 27 tersedia, salin `backend/.env.example` menjadi `backend/.env`, lalu isi nilainya. Untuk Docker Compose, gunakan `.env` di root project sebagai environment file Compose. Pool SQL Server Node.js menggunakan `mssql`, connection pooling, timeout, encryption, dan parameterized request API. Jangan commit credential ke repository.
+
+Untuk menjalankan production API:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Untuk menjalankan test:
+
+```bash
+cd backend
+npm test
+```
+
+Endpoint yang tersedia:
+
+- `GET /healthz`
+- `GET /readyz`
+- `GET /api/v1/opportunities`
+
+Audit dan mapping migrasi Go ke Express tersedia di `docs/migration-mapping.md`.
 
 ## Docker
 
