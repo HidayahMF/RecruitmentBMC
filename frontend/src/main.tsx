@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TanyaJawabPage } from "@/pages/TanyaJawabPage";
+import { SiteFooter } from "@/components/SiteFooter";
 import logoWithText from "../assets/logobmcbg1.png";
 import logoMark from "../assets/logobmcnotext.png";
 import heroRobot from "../assets/bmc1.png";
@@ -103,7 +104,7 @@ function App() {
         <section id="apply" className="scroll-mt-24 border-y border-brand/10 bg-brand-soft"><div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-5 py-16 text-ink sm:flex-row sm:items-center lg:px-8"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">Ready to apply?</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Sudah menerima link dari HC?</h2><p className="mt-3 max-w-xl leading-7 text-muted">Buka link personal yang diberikan Tim Human Capital untuk memulai pengisian biodata Anda.</p></div><Button asChild size="lg" className="shrink-0"><a href="#recruitment">Apply Now <ArrowRight size={18} /></a></Button></div></section>
       </main>
 
-      <footer className="bg-brand text-white"><div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_.9fr_.9fr] lg:px-8"><div><div className="inline-flex"><img src={logoWithText} alt="Braja Mukti Cakra" className="h-11 w-auto max-w-[220px] object-contain object-left brightness-0 invert" /></div><p className="mt-5 max-w-sm text-sm leading-7 text-blue-100">BMC Recruitment — portal informasi dan pengisian biodata kandidat PT Braja Mukti Cakra.</p></div><div><p className="text-sm font-semibold">Contact BMC</p><div className="mt-4 grid gap-3 text-sm leading-6 text-blue-100"><p>Jl. Desa Harapan Kita No. 4,<br />Harapan Jaya, Bekasi Utara,<br />Jawa Barat, Indonesia</p><a href="mailto:marketing@bmc.co.id" className="hover:text-white">marketing@bmc.co.id</a><a href="tel:+62218871836" className="hover:text-white">(62-21) 8871836</a></div></div><div><p className="text-sm font-semibold">Important</p><div className="mt-4 grid gap-3 text-sm text-blue-100"><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="hover:text-white">Website utama BMC</a><a href="https://www.instagram.com/ptbrajamukticakra/" target="_blank" rel="noreferrer" className="hover:text-white">Instagram BMC</a><a href="https://id.linkedin.com/company/braja-mukti-cakra-pt" target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn BMC</a><a href="#faq" className="hover:text-white">Privacy Policy</a><a href="#top" className="hover:text-white">Terms of Use</a></div></div></div><div className="border-t border-white/20"><div className="mx-auto max-w-[1280px] px-5 py-5 text-xs text-blue-100/80 lg:px-8">© 2026 PT Braja Mukti Cakra. Recruitment content is subject to confirmation by Human Capital.</div></div></footer>
+      <SiteFooter />
     </div>
   );
 }

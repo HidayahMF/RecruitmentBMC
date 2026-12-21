@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowLeft, ChevronDown, ChevronUp, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SiteFooter } from "@/components/SiteFooter";
 import logoWithText from "../../assets/logobmcbg1.png";
 
 type Question = { question: string; answer: string };
@@ -73,6 +74,6 @@ export function TanyaJawabPage() {
       <section className="border-y border-line bg-white"><div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-bold tracking-tight">Masih memiliki pertanyaan?</h2><p className="mt-2 text-sm leading-7 text-muted">Hubungi Tim Human Capital melalui kontak recruitment resmi yang diberikan kepada Anda.</p></div><div className="flex flex-col gap-3 text-sm text-muted sm:flex-row"><span className="inline-flex items-center gap-2"><Mail size={16} className="text-brand" /> [Email HC]</span><span className="inline-flex items-center gap-2"><Phone size={16} className="text-brand" /> [Nomor layanan]</span></div></div></section>
     </main>
 
-    <footer className="bg-brand text-white"><div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-8"><div className="flex items-center gap-3"><img src={logoWithText} alt="Braja Mukti Cakra" className="h-10 w-auto max-w-[200px] object-contain object-left brightness-0 invert" /><span className="text-blue-100">BMC Recruitment</span></div><div className="flex gap-5 text-blue-100"><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="hover:text-white">Website BMC</a><a href="/" className="hover:text-white">Beranda</a></div></div><div className="border-t border-white/20"><div className="mx-auto max-w-[1280px] px-5 py-4 text-xs text-blue-100/80 lg:px-8">© 2026 PT Braja Mukti Cakra. Recruitment content is subject to confirmation by Human Capital.</div></div></footer>
+    <SiteFooter />
   </div>;
 }
