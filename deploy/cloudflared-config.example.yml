@@ -1,0 +1,10 @@
+# Example only. Configure this in Cloudflare Zero Trust, not in source control.
+# Route only the public web entrypoint. Never route Portainer, SQL Server,
+# the internal HC dashboard, or other BMC services through this hostname.
+tunnel: replace-with-dedicated-tunnel-id
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: recruitment.example.bmc.co.id
+    service: http://web:80
+  - service: http_status:404

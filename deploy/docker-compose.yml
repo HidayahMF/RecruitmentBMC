@@ -1,0 +1,55 @@
+services:
+  backend:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    environment:
+      API_PORT: "8080"
+      APP_ENV: "production"
+      ALLOWED_ORIGINS: "https://recruitment.example.bmc.co.id"
+      DB_HOST: "${DB_HOST}"
+      DB_PORT: "${DB_PORT:-1433}"
+      DB_NAME: "${DB_NAME}"
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+      DB_ENCRYPT: "${DB_ENCRYPT:-true}"
+      DB_TRUST_SERVER_CERTIFICATE: "${DB_TRUST_SERVER_CERTIFICATE:-false}"
+    networks:
+      - public_app
+      - db_egress
+    expose:
+      - "8080"
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+
+  web:
+    build:
+      context: ../frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - public_app
+    ports:
+      - "127.0.0.1:8088:80"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+
+networks:
+  public_app:
+    driver: bridge
+    internal: true
+  db_egress:
+    driver: bridge
