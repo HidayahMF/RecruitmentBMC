@@ -26,16 +26,6 @@ const recruitment = {
   description: "[Isi deskripsi singkat recruitment]",
 };
 
-const processSteps = [
-  "Dapatkan link atau scan QR Code.",
-  "Lakukan verifikasi kandidat.",
-  "Isi biodata secara bertahap.",
-  "Simpan draft jika belum selesai.",
-  "Periksa kembali data.",
-  "Setujui pernyataan kebenaran data.",
-  "Kirim biodata.",
-];
-
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -55,7 +45,7 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const navItems = [["Recruitment", "#recruitment"], ["Cara Pengisian", "#process"], ["Tanya Jawab", "/tanya-jawab"]];
+  const navItems = [["Recruitment", "#recruitment"], ["Tanya Jawab", "/tanya-jawab"]];
   const searchable = `${recruitment.title} ${recruitment.position} ${recruitment.location}`.toLowerCase();
   const showRecruitment = searchable.includes(query.toLowerCase());
 
@@ -99,10 +89,6 @@ function App() {
         <section className="border-y border-line bg-white"><div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-8 lg:py-24"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">BMC at a glance</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Precision that moves industries.</h2><img src={companyBuilding} alt="Fasilitas PT Braja Mukti Cakra" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover" /></div><div className="max-w-reading"><p className="text-xl leading-9 text-ink">PT Braja Mukti Cakra (BMC) adalah perusahaan manufaktur komponen presisi yang melayani automotive OEM dan Replacement Market.</p><p className="mt-6 leading-8 text-muted">BMC juga melayani industri Heavy Equipment, Agribusiness, dan General Machining. Dengan pengalaman lebih dari 25 tahun, BMC berkomitmen memberikan kualitas yang konsisten, harga yang kompetitif, dan pengiriman tepat waktu untuk pasar domestik maupun global.</p><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand">Kunjungi website utama BMC <ArrowRight size={16} /></a></div></div></section>
 
          <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-8 lg:py-28"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">Inside BMC</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Tempat kerja untuk terus berkembang.</h2></div><p className="max-w-md text-sm leading-7 text-muted">Kenali lingkungan manufaktur, proses produksi, dan budaya presisi yang menjadi bagian dari perjalanan karier di BMC.</p></div><div className="mt-10 grid gap-4 md:grid-cols-[1.15fr_.85fr]"><div className="group relative min-h-[360px] overflow-hidden rounded-xl"><img src={productionLine} alt="Production line BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-6 left-6 text-lg font-semibold text-white">Production excellence</p></div><div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1"><div className="group relative min-h-[172px] overflow-hidden rounded-xl"><img src={qualityMeasurement} alt="Quality measurement process BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-5 left-5 text-base font-semibold text-white">Quality and precision</p></div><div className="group relative min-h-[172px] overflow-hidden rounded-xl"><img src={assemblyLine} alt="Assembly line BMC" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" /><p className="absolute bottom-5 left-5 text-base font-semibold text-white">Collaboration on the line</p></div></div></div></section>
-
-         <section id="process" className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-20 lg:px-8 lg:py-28"><div className="max-w-reading"><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">How to apply</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Cara pengisian biodata.</h2><p className="mt-4 leading-7 text-muted">Gunakan link personal dari Tim Human Capital. QR Code hanya digunakan jika dibagikan dalam kegiatan recruitment resmi.</p></div><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <Card key={step} className="bg-white"><CardContent><span className="text-sm font-semibold text-brand">{String(index + 1).padStart(2, "0")}</span><p className="mt-8 text-base font-medium leading-7">{step}</p></CardContent></Card>)}</div></section>
-
-         <section id="apply" className="scroll-mt-24 border-y border-brand/10 bg-brand-soft"><div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-5 py-16 text-ink sm:flex-row sm:items-center lg:px-8"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">Ready to apply?</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Sudah menerima link dari HC?</h2><p className="mt-3 max-w-xl leading-7 text-muted">Buka link personal yang diberikan Tim Human Capital untuk memulai pengisian biodata Anda.</p></div><Button asChild size="lg" className="shrink-0"><a href="#recruitment">Apply Now <ArrowRight size={18} /></a></Button></div></section>
 
          <PartnersCustomersSection />
        </main>
