@@ -45,10 +45,10 @@ function PartnerCard({ partner }: { partner: Partner }) {
   );
 }
 
-function PartnerTrack({ items, reverse = false }: { items: Partner[]; reverse?: boolean }) {
+function PartnerTrack({ items }: { items: Partner[] }) {
   const repeatedItems = [...items, ...items];
   return (
-    <div className={`partners-marquee ${reverse ? "partners-marquee-reverse" : ""}`}>
+    <div className="partners-marquee">
       <div className="partners-track">
         {repeatedItems.map((partner, index) => (
           <PartnerCard key={`${partner.name}-${index}`} partner={partner} />
@@ -87,7 +87,6 @@ export function PartnersCustomersSection() {
 
         <div className="mt-12 overflow-hidden">
           <PartnerTrack items={partners} />
-          <PartnerTrack items={[...partners].reverse()} reverse />
         </div>
       </div>
     </section>
