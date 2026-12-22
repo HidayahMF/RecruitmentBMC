@@ -11,6 +11,7 @@ import marugo from "../../assets/marugo.png";
 import bina from "../../assets/bina.png";
 import bakrie from "../../assets/bakrie.png";
 import igc from "../../assets/IGC.png";
+import { useLanguage } from "@/lib/i18n";
 
 type Partner = {
   name: string;
@@ -59,31 +60,32 @@ function PartnerTrack({ items }: { items: Partner[] }) {
 }
 
 export function PartnersCustomersSection() {
+  const { t } = useLanguage();
   return (
-    <section id="partners" className="partners-section border-y border-line bg-white py-20 lg:py-24" data-aos="fade-up">
+    <section id="partners" className="partners-section border-y border-line bg-canvas py-20 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="text-center">
-          <p className="mx-auto flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">OUR PARTNERS</p>
+        <div className="text-center" data-aos="fade-up">
+          <p className="mx-auto flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">{t("partners")}</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Stronger Together.
+            {t("strongerTogether")}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted sm:text-base">
-            Building the future of automotive manufacturing.
+            {t("partnersDescription")}
           </p>
         </div>
 
         <div className="mt-9 flex flex-wrap items-start justify-center gap-8 text-center sm:gap-14">
           <div>
             <p className="text-2xl font-bold text-ink sm:text-3xl">13+</p>
-            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Mitra &amp; pelanggan</p>
+            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">{t("partnersCustomers")}</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-ink sm:text-3xl">4</p>
-            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Kategori kerja sama</p>
+            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">{t("partnershipCategories")}</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-ink sm:text-3xl">OEM &amp; REM</p>
-            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">Cakupan pasar</p>
+            <p className="mt-1 text-[9px] font-bold uppercase tracking-[.14em] text-muted">{t("marketCoverage")}</p>
           </div>
         </div>
 

@@ -5,18 +5,12 @@ import type { Recruitment, RecruitmentStatus } from "@/components/RecruitmentCar
 import { hasValue } from "@/components/RecruitmentCard";
 import logoMark from "../../assets/logobmcnotext.png";
 import logoWithText from "../../assets/logobmcbg1.png";
+import { LanguageSwitcher, useLanguage } from "@/lib/i18n";
 
 interface RecruitmentDetailPageProps {
   item?: Recruitment;
   status: RecruitmentStatus;
 }
-
-const statusCopy: Record<RecruitmentStatus, string> = {
-  open: "Open",
-  upcoming: "Upcoming",
-  closed: "Closed",
-  unknown: "Status belum ditentukan",
-};
 
 const statusClasses: Record<RecruitmentStatus, string> = {
   open: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -34,10 +28,12 @@ function DetailMeta({ icon, children }: { icon: ReactNode; children: ReactNode }
 }
 
 export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPageProps) {
+  const { t } = useLanguage();
   const title = valueOr(item?.title, "Recruitment BMC");
   const canApply = Boolean(item) && status !== "upcoming" && status !== "closed";
   const applyUrl = hasValue(item?.applyUrl) ? item?.applyUrl : "#apply";
-  const unavailableMessage = status === "upcoming" ? "Pendaftaran belum dibuka." : status === "closed" ? "Pendaftaran telah ditutup." : "";
+  const unavailableMessage = status === "upcoming" ? t("applicationNotOpen") : status === "closed" ? t("applicationClosed") : "";
+  const statusLabel = status === "open" ? t("open") : status === "upcoming" ? t("upcoming") : status === "closed" ? t("closed") : t("unknownStatus");
 
   const share = async () => {
     const shareUrl = window.location.href;
@@ -56,19 +52,19 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
     return (
       <div className="min-h-screen bg-canvas text-ink">
         <header className="border-b border-line bg-white">
-          <div className="mx-auto flex h-[72px] max-w-[1280px] items-center px-5 lg:px-8"><a href="/" aria-label="BMC Recruitment home"><img src={logoWithText} alt="Braja Mukti Cakra" className="h-10 w-auto max-w-[205px] object-contain object-left" /></a></div>
+          <div className="mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-5 lg:px-8"><a href="/" aria-label={t("homeLabel")}><img src={logoWithText} alt="Braja Mukti Cakra" className="h-14 w-auto max-w-[250px] object-contain object-left" /></a><LanguageSwitcher /></div>
         </header>
-        <main className="mx-auto max-w-[1280px] px-5 py-20 text-center lg:px-8"><h1 className="text-2xl font-semibold">Recruitment tidak ditemukan</h1><p className="mt-3 text-sm text-muted">Detail recruitment yang Anda cari tidak tersedia.</p><a href="/#recruitment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16} /> Kembali ke recruitment</a></main>
+        <main className="mx-auto max-w-[1280px] px-5 py-20 text-center lg:px-8"><h1 className="text-2xl font-semibold">{t("recruitmentNotFound")}</h1><p className="mt-3 text-sm text-muted">{t("recruitmentNotAvailable")}</p><a href="/#recruitment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16} /> {t("backRecruitment")}</a></main>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <header className="border-b border-line bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 lg:px-8">
-          <a href="/" aria-label="BMC Recruitment home"><img src={logoWithText} alt="Braja Mukti Cakra" className="h-10 w-auto max-w-[205px] object-contain object-left" /></a>
-          <a href="/#recruitment" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-brand"><ArrowLeft size={16} /> Kembali</a>
+        <header className="border-b border-line bg-white">
+        <div className="mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-5 lg:px-8">
+          <a href="/" aria-label={t("homeLabel")}><img src={logoWithText} alt="Braja Mukti Cakra" className="h-14 w-auto max-w-[250px] object-contain object-left" /></a>
+          <div className="flex items-center gap-4"><LanguageSwitcher /><a href="/#recruitment" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-brand"><ArrowLeft size={16} /> {t("back")}</a></div>
         </div>
       </header>
 
@@ -87,48 +83,48 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <span className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${statusClasses[status]}`}>{statusCopy[status]}</span>
-                <DetailMeta icon={<BriefcaseBusiness size={17} />}>{valueOr(item.position, "Belum ditentukan")}</DetailMeta>
+                <span className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${statusClasses[status]}`}>{statusLabel}</span>
+                <DetailMeta icon={<BriefcaseBusiness size={17} />}>{valueOr(item.position, t("unknownPosition"))}</DetailMeta>
                 {hasValue(item.department) && <DetailMeta icon={<span className="text-sm font-bold">•</span>}>{item.department}</DetailMeta>}
-                <DetailMeta icon={<MapPin size={17} />}>{valueOr(item.location, "Belum ditentukan")}</DetailMeta>
-                <DetailMeta icon={<CalendarDays size={17} />}>Batas recruitment: {valueOr(item.recruitmentDate, "Belum dijadwalkan")}</DetailMeta>
-                <DetailMeta icon={<Clock3 size={17} />}>Batas lamaran: {valueOr(item.deadline, "Belum ditentukan")}</DetailMeta>
+                <DetailMeta icon={<MapPin size={17} />}>{valueOr(item.location, t("unknownPosition"))}</DetailMeta>
+                <DetailMeta icon={<CalendarDays size={17} />}>{t("recruitmentDate")}: {valueOr(item.recruitmentDate, t("unknownDate"))}</DetailMeta>
+                <DetailMeta icon={<Clock3 size={17} />}>{t("applicationDeadline")}: {valueOr(item.deadline, t("unknownPosition"))}</DetailMeta>
               </div>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button asChild className={`min-h-11 sm:min-w-[166px] ${!canApply ? "cursor-not-allowed opacity-60" : ""}`} disabled={!canApply} title={unavailableMessage || undefined}>
                   <a href={canApply ? applyUrl : undefined} aria-disabled={!canApply} onClick={(event) => !canApply && event.preventDefault()}>Apply Now <ArrowRight size={16} /></a>
                 </Button>
-                <button type="button" onClick={share} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-muted transition-colors hover:border-brand hover:text-brand"><Share2 size={17} /> Bagikan</button>
+                 <button type="button" onClick={share} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-muted transition-colors hover:border-brand hover:text-brand"><Share2 size={17} /> {t("share")}</button>
                 {unavailableMessage && <span className="text-xs text-muted">{unavailableMessage}</span>}
               </div>
             </header>
 
             <div className="space-y-10 pt-10 text-sm leading-7 text-muted">
                <section data-aos="fade-up">
-                <h2 className="text-lg font-semibold text-ink">Deskripsi Pekerjaan</h2>
-                <p className="mt-3 whitespace-pre-line">{valueOr(item.description, "Detail deskripsi pekerjaan belum tersedia.")}</p>
+                 <h2 className="text-lg font-semibold text-ink">{t("jobDescription")}</h2>
+                 <p className="mt-3 whitespace-pre-line">{valueOr(item.description, t("jobDescriptionUnavailable"))}</p>
               </section>
                <section data-aos="fade-up">
-                <h2 className="text-lg font-semibold text-ink">Persyaratan</h2>
-                <p className="mt-3">Informasi persyaratan akan disampaikan oleh Tim Human Capital BMC pada proses recruitment.</p>
+                 <h2 className="text-lg font-semibold text-ink">{t("requirements")}</h2>
+                 <p className="mt-3">{t("requirementsDescription")}</p>
               </section>
             </div>
           </article>
 
           <aside className="rounded-xl border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-8">
-            <h2 className="text-lg font-semibold text-ink">Tentang Perusahaan</h2>
+             <h2 className="text-lg font-semibold text-ink">{t("aboutCompany")}</h2>
             <div className="mt-5 border-t border-line pt-5">
               <p className="font-semibold text-ink">PT Braja Mukti Cakra</p>
-              <p className="mt-3 text-sm leading-6 text-muted">PT Braja Mukti Cakra merupakan perusahaan manufaktur komponen presisi untuk kebutuhan otomotif, heavy equipment, agribisnis, dan general machining.</p>
+               <p className="mt-3 text-sm leading-6 text-muted">{t("companyDescription")}</p>
             </div>
             <dl className="mt-6 space-y-5 border-t border-line pt-5 text-sm">
-              <div><dt className="font-semibold text-ink">Alamat Kantor</dt><dd className="mt-1 leading-6 text-muted">Jl. Desa Harapan Kita No. 4, Harapan Jaya, Bekasi Utara, Jawa Barat</dd></div>
-              <div><dt className="font-semibold text-ink">Industri</dt><dd className="mt-1 text-muted">Manufaktur komponen presisi</dd></div>
-              <div><dt className="font-semibold text-ink">Website</dt><dd className="mt-1"><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-brand hover:text-brand-hover"><Globe2 size={15} /> bmc.co.id</a></dd></div>
+               <div><dt className="font-semibold text-ink">{t("officeAddress")}</dt><dd className="mt-1 leading-6 text-muted">Jl. Desa Harapan Kita No. 4, Harapan Jaya, Bekasi Utara, Jawa Barat</dd></div>
+               <div><dt className="font-semibold text-ink">{t("industry")}</dt><dd className="mt-1 text-muted">{t("industryValue")}</dd></div>
+               <div><dt className="font-semibold text-ink">{t("website")}</dt><dd className="mt-1"><a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-brand hover:text-brand-hover"><Globe2 size={15} /> bmc.co.id</a></dd></div>
             </dl>
             <div className="mt-6 border-t border-line pt-5">
-              <p className="text-sm font-semibold text-ink">Kontak perusahaan</p>
+               <p className="text-sm font-semibold text-ink">{t("companyContact")}</p>
               <div className="mt-3 space-y-2 text-sm text-muted">
                 <a href="mailto:marketing@bmc.co.id" className="flex items-center gap-2 hover:text-brand"><Mail size={15} /> marketing@bmc.co.id</a>
                 <a href="tel:+62218871836" className="flex items-center gap-2 hover:text-brand"><Phone size={15} /> (62-21) 8871836</a>

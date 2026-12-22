@@ -1,55 +1,56 @@
 import React from "react";
-import { ArrowLeft, ChevronDown, ChevronUp, Mail, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown, ChevronUp, Mail, Phone } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import logoWithText from "../../assets/logobmcbg1.png";
+import { useLanguage } from "@/lib/i18n";
+import { SiteNavbar } from "@/components/SiteNavbar";
 
 type Question = { question: string; answer: string };
 
-const groups: { title: string; questions: Question[] }[] = [
+const groupKeys = [
   {
-    title: "Akses dan pengisian biodata",
+    title: "accessGroup",
     questions: [
-      { question: "Bagaimana cara mendapatkan link biodata?", answer: "Link biodata diberikan oleh Tim Human Capital melalui kanal komunikasi resmi yang digunakan dalam proses recruitment." },
-      { question: "Bagaimana cara menggunakan QR Code?", answer: "Buka kamera ponsel, arahkan ke QR Code recruitment, lalu buka link yang muncul. Pastikan QR Code berasal dari Tim Human Capital BMC." },
-      { question: "Apakah biodata bisa disimpan sebagai draft?", answer: "Ya. Simpan draft jika belum selesai, lalu lanjutkan menggunakan link pribadi yang diberikan kepada Anda." },
-      { question: "Saya menerima lebih dari satu batch. Batch mana yang harus dipilih?", answer: "Pilih batch yang sesuai dengan informasi recruitment yang diberikan oleh Tim Human Capital. Jika masih ragu, hubungi kontak recruitment sebelum mengirim biodata." },
+      { question: "qLink", answer: "aLink" },
+      { question: "qQr", answer: "aQr" },
+      { question: "qDraft", answer: "aDraft" },
+      { question: "qBatch", answer: "aBatch" },
     ],
   },
   {
-    title: "Perubahan dan keamanan data",
+    title: "securityGroup",
     questions: [
-      { question: "Apakah biodata bisa diubah setelah dikirim?", answer: "Untuk sementara, biodata yang sudah dikirim belum dapat diubah. Jika ada kesalahan, hubungi Tim Human Capital untuk mendapatkan arahan." },
-      { question: "Apa yang dilakukan jika link kedaluwarsa?", answer: "Hubungi Tim Human Capital dan minta link baru. Jangan membagikan link pribadi kepada orang lain." },
-      { question: "Apakah kandidat lain bisa melihat data saya?", answer: "Tidak. Akses biodata kandidat dibatasi menggunakan link pribadi dan mekanisme verifikasi." },
-      { question: "Bagaimana jika saya salah mengisi biodata?", answer: "Periksa seluruh data pada halaman review sebelum submit. Jika sudah terlanjur dikirim, hubungi Tim Human Capital untuk mendapatkan arahan." },
+      { question: "qEdit", answer: "aEdit" },
+      { question: "qExpired", answer: "aExpired" },
+      { question: "qPrivacy", answer: "aPrivacy" },
+      { question: "qMistake", answer: "aMistake" },
     ],
   },
   {
-    title: "Kendala teknis",
+    title: "technicalGroup",
     questions: [
-      { question: "Apa yang dilakukan jika QR Code tidak bisa dipindai?", answer: "Pastikan kamera bersih, pencahayaan cukup, dan QR Code terlihat utuh. Jika tetap gagal, gunakan link dari Tim Human Capital atau hubungi kontak bantuan." },
-      { question: "Halaman biodata tidak bisa dibuka. Apa yang harus saya lakukan?", answer: "Periksa koneksi internet dan coba buka kembali link menggunakan browser terbaru. Jika kendala berlanjut, simpan screenshot pesan error dan hubungi Tim Human Capital." },
-      { question: "Siapa yang bisa dihubungi jika mengalami kendala?", answer: "Kontak layanan recruitment akan diisi oleh Tim Human Capital: [Nama tim] · [Email HC] · [Nomor WhatsApp/telepon] · [Jam layanan]." },
+      { question: "qScan", answer: "aScan" },
+      { question: "qPage", answer: "aPage" },
+      { question: "qContact", answer: "aContact" },
     ],
   },
 ];
 
-function QuestionGroup({ title, questions }: { title: string; questions: Question[] }) {
+function QuestionGroup({ titleKey, questions }: { titleKey: string; questions: Question[] }) {
+  const { t } = useLanguage();
   const [openQuestion, setOpenQuestion] = React.useState<number | null>(null);
 
   return (
-    <section className="mb-10 last:mb-0" data-aos="fade-up">
-      <h2 className="mb-4 text-xl font-semibold tracking-tight text-ink">{title}</h2>
+    <section className="last:mb-0" data-aos="fade-up">
+      <h2 className="mb-4 text-xl font-semibold tracking-tight text-ink">{t(titleKey)}</h2>
       <div className="divide-y divide-line rounded-xl border border-line bg-white">
         {questions.map((item, index) => {
           const isOpen = openQuestion === index;
-          return <div key={item.question}>
-            <button className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left text-sm font-semibold transition hover:text-brand" onClick={() => setOpenQuestion(isOpen ? null : index)} aria-expanded={isOpen}>
-              <span>{item.question}</span>
+            return <div key={item.question}>
+              <button className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left text-sm font-semibold transition hover:text-brand" onClick={() => setOpenQuestion(isOpen ? null : index)} aria-expanded={isOpen}>
+               <span>{t(item.question)}</span>
               {isOpen ? <ChevronUp size={18} className="shrink-0" /> : <ChevronDown size={18} className="shrink-0" />}
             </button>
-            {isOpen && <p className="px-5 pb-5 text-sm leading-7 text-muted">{item.answer}</p>}
+             {isOpen && <p className="px-5 pb-5 text-sm leading-7 text-muted">{t(item.answer)}</p>}
           </div>;
         })}
       </div>
@@ -58,20 +59,26 @@ function QuestionGroup({ title, questions }: { title: string; questions: Questio
 }
 
 export function TanyaJawabPage() {
+  const { t } = useLanguage();
   return <div className="min-h-screen bg-canvas text-ink">
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 lg:px-8">
-        <a href="/" className="flex items-center" aria-label="BMC Recruitment home"><img src={logoWithText} alt="Braja Mukti Cakra" className="h-10 w-auto max-w-[205px] object-contain object-left" /></a>
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation"><a href="/#recruitment" className="px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-brand">Recruitment</a><a href="/#process" className="px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-brand">Cara Pengisian</a><a href="/tanya-jawab" className="px-4 py-2 text-sm font-semibold text-brand">Tanya Jawab</a></nav>
-        <Button asChild className="hidden md:inline-flex"><a href="/#recruitment">Apply Now</a></Button>
-        <a href="/#recruitment" className="text-sm font-semibold text-brand md:hidden">Apply Now</a>
-      </div>
-    </header>
+    <SiteNavbar activePage="faq" homeHref="/" />
 
     <main>
-       <section className="hero-pattern text-white" data-aos="fade-up"><div className="mx-auto max-w-[1280px] px-5 py-20 lg:px-8 lg:py-28"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"><ArrowLeft size={16} /> Kembali ke halaman utama</a><p className="text-sm font-semibold uppercase tracking-[.2em] text-blue-100">BMC Recruitment</p><h1 className="editorial-title mt-4 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">Tanya Jawab</h1><p className="editorial-copy mt-6 text-blue-50">Temukan jawaban atas pertanyaan umum seputar link personal, pengisian, dan keamanan biodata recruitment BMC.</p></div></section>
-       <section className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 lg:grid-cols-[.7fr_1.3fr] lg:px-8 lg:py-24" data-aos="fade-up"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand">Need help?</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Kami bantu Anda memulai.</h2><p className="mt-4 leading-7 text-muted">Pilih pertanyaan yang sesuai untuk melihat jawabannya. Informasi kontak layanan recruitment akan diperbarui setelah dikonfirmasi oleh Tim Human Capital.</p></div><div>{groups.map((group) => <QuestionGroup key={group.title} {...group} />)}</div></section>
-       <section className="border-y border-line bg-white" data-aos="fade-up"><div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-bold tracking-tight">Masih memiliki pertanyaan?</h2><p className="mt-2 text-sm leading-7 text-muted">Hubungi Tim Human Capital melalui kontak recruitment resmi yang diberikan kepada Anda.</p></div><div className="flex flex-col gap-3 text-sm text-muted sm:flex-row"><span className="inline-flex items-center gap-2"><Mail size={16} className="text-brand" /> [Email HC]</span><span className="inline-flex items-center gap-2"><Phone size={16} className="text-brand" /> [Nomor layanan]</span></div></div></section>
+       <section className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8 lg:py-20">
+         <div className="mx-auto max-w-3xl text-center" data-aos="fade-up">
+           <p className="mx-auto flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">{t("faq")}</p>
+           <h1 className="editorial-title mt-3 text-[clamp(2.25rem,5vw,4rem)] text-ink">{t("helpHeading")}</h1>
+           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">{t("helpDescription")}</p>
+         </div>
+         <div className="mt-10 grid items-start grid-cols-1 gap-8 md:grid-cols-2 lg:gap-8">
+           <QuestionGroup titleKey={groupKeys[0].title} questions={groupKeys[0].questions} />
+           <QuestionGroup titleKey={groupKeys[1].title} questions={groupKeys[1].questions} />
+           <div className="md:col-span-2">
+             <QuestionGroup titleKey={groupKeys[2].title} questions={groupKeys[2].questions} />
+           </div>
+         </div>
+       </section>
+        <section className="faq-contact-section border-y border-line bg-canvas"><div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-bold tracking-tight">{t("stillQuestions")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("stillQuestionsDescription")}</p></div><div className="flex flex-col gap-3 text-sm text-muted sm:flex-row"><span className="inline-flex items-center gap-2"><Mail size={16} className="text-brand" /> [Email HC]</span><span className="inline-flex items-center gap-2"><Phone size={16} className="text-brand" /> [Nomor layanan]</span></div></div></section>
     </main>
 
     <SiteFooter />
