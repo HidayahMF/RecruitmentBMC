@@ -2,16 +2,38 @@ import React from "react";
 
 export type Language = "id" | "en";
 
-const translations: Record<Language, Record<string, string>> = {
+const translations = {
   id: {
-    recruitment: "Recruitment",
+    recruitment: "Rekrutmen",
     faq: "Tanya Jawab",
     howToFill: "Cara Pengisian",
-    applyNow: "Apply Now",
+    applyNow: "Lamar Sekarang",
     closeMenu: "Tutup menu",
     openMenu: "Buka menu",
     language: "Bahasa",
-    homeLabel: "BMC Recruitment home",
+    homeLabel: "Beranda BMC Recruitment",
+    mainNavigation: "Navigasi utama",
+    mobileNavigation: "Navigasi seluler",
+    recruitmentName: "Rekrutmen BMC",
+    companyName: "PT Braja Mukti Cakra",
+    bmcLogoAlt: "Logo BMC",
+    loadingRecruitment: "Memuat rekrutmen",
+    galleryLabel: "Fasilitas dan proses manufaktur BMC",
+    filterToolbarLabel: "Pencarian dan filter rekrutmen",
+    shareText: "Rekrutmen BMC",
+    partnerLogoAlt: "logo",
+    socialMediaLabel: "Media sosial BMC",
+    instagramLabel: "Instagram BMC",
+    linkedinLabel: "LinkedIn BMC",
+    faqContactEmail: "[Email HC]",
+    faqContactPhone: "[Nomor layanan]",
+    officeAddressValue: "Jl. Desa Harapan Kita No. 4, Harapan Jaya, Bekasi Utara, Jawa Barat",
+    officeAddressLine1: "Jl. Desa Harapan Kita No. 4,",
+    officeAddressLine2: "Kelurahan Harapan Jaya,",
+    officeAddressLine3: "Kecamatan Bekasi Utara,",
+    officeAddressLine4: "Jawa Barat",
+    phoneLabel: "Telp:",
+    faxLabel: "Faks:",
     recruitmentYear: "BMC Recruitment 2027",
     heroTitle: "Bangun masa depan di industri manufaktur presisi.",
     heroDescription: "Temukan kesempatan untuk bertumbuh, berinovasi, dan berkontribusi bersama PT Braja Mukti Cakra.",
@@ -19,29 +41,29 @@ const translations: Record<Language, Record<string, string>> = {
     openRecruitment: "OPEN RECRUITMENT",
     careerHeading: "Temukan peluang karier Anda.",
     careerDescription: "Jelajahi peluang karier yang tersedia dan temukan posisi yang sesuai dengan potensi serta keahlian Anda.",
-    searchRecruitment: "Cari recruitment",
-    searchPlaceholder: "Cari posisi atau recruitment...",
+    searchRecruitment: "Cari rekrutmen",
+    searchPlaceholder: "Cari posisi atau rekrutmen...",
     filter: "Filter",
-    filterRecruitment: "Filter recruitment",
-    statusRecruitment: "Status recruitment",
+    filterRecruitment: "Filter rekrutmen",
+    statusRecruitment: "Status rekrutmen",
     department: "Departemen",
     sortBy: "Urutkan berdasarkan",
     allStatuses: "Semua status",
     allDepartments: "Semua departemen",
-    newestRecruitment: "Recruitment terbaru",
+    newestRecruitment: "Rekrutmen terbaru",
     nearestDeadline: "Batas terdekat",
     resetFilter: "Reset filter",
     applyFilter: "Terapkan filter",
     closeFilter: "Tutup filter",
-    open: "Open",
-    upcoming: "Upcoming",
-    closed: "Closed",
+    open: "Dibuka",
+    upcoming: "Segera dibuka",
+    closed: "Ditutup",
     unknownStatus: "Status belum ditentukan",
     unknownPosition: "Belum ditentukan",
     unknownDate: "Belum dijadwalkan",
-    recruitmentFound: "recruitment ditemukan",
-    recruitmentNotFound: "Recruitment tidak ditemukan",
-    noRecruitmentHint: "Coba ubah kata kunci atau filter yang digunakan untuk melihat recruitment lainnya.",
+    recruitmentFound: "rekrutmen ditemukan",
+    recruitmentNotFound: "Rekrutmen tidak ditemukan",
+    noRecruitmentHint: "Coba ubah kata kunci atau filter yang digunakan untuk melihat rekrutmen lainnya.",
     previous: "Sebelumnya",
     next: "Berikutnya",
     page: "Halaman",
@@ -50,53 +72,52 @@ const translations: Record<Language, Record<string, string>> = {
     shareCopied: "Tautan tersalin",
     position: "Posisi",
     location: "Lokasi",
-    recruitmentDate: "Tanggal recruitment",
+    recruitmentDate: "Tanggal rekrutmen",
     applicationDeadline: "Batas pengisian",
     applicationNotOpen: "Pendaftaran belum dibuka.",
     applicationClosed: "Pendaftaran telah ditutup.",
     partners: "OUR PARTNERS",
     strongerTogether: "Stronger Together.",
-    partnersDescription: "Building the future of automotive manufacturing.",
+    partnersDescription: "Membangun masa depan manufaktur otomotif.",
     partnersCustomers: "Mitra & pelanggan",
     partnershipCategories: "Kategori kerja sama",
     marketCoverage: "Cakupan pasar",
-    office: "Office",
-    contact: "Contact",
+    office: "Kantor",
+    contact: "Kontak",
     precisionValue: "The Precision Value",
-    copyright: "© 2026 PT Braja Mukti Cakra. All rights reserved.",
+    copyright: "© 2026 PT Braja Mukti Cakra. Hak cipta dilindungi.",
     back: "Kembali",
     backHome: "Kembali ke halaman utama",
-    backRecruitment: "Kembali ke recruitment",
-    recruitmentNotAvailable: "Detail recruitment yang Anda cari tidak tersedia.",
+    backRecruitment: "Kembali ke rekrutmen",
+    recruitmentNotAvailable: "Detail rekrutmen yang Anda cari tidak tersedia.",
     jobDescription: "Deskripsi Pekerjaan",
     jobDescriptionUnavailable: "Detail deskripsi pekerjaan belum tersedia.",
     requirements: "Persyaratan",
-    requirementsDescription: "Informasi persyaratan akan disampaikan oleh Tim Human Capital BMC pada proses recruitment.",
+    requirementsDescription: "Informasi persyaratan akan disampaikan oleh Tim Human Capital BMC pada proses rekrutmen.",
     aboutCompany: "Tentang Perusahaan",
-    companyDescription: "PT Braja Mukti Cakra merupakan perusahaan manufaktur komponen presisi untuk kebutuhan otomotif, heavy equipment, agribisnis, dan general machining.",
+    companyDescription: "PT Braja Mukti Cakra merupakan perusahaan manufaktur komponen presisi untuk kebutuhan otomotif, alat berat, agribisnis, dan permesinan umum.",
     officeAddress: "Alamat Kantor",
     industry: "Industri",
     industryValue: "Manufaktur komponen presisi",
     website: "Website",
     companyContact: "Kontak perusahaan",
-    needHelp: "Need help?",
     helpHeading: "Kami bantu Anda memulai.",
-    helpDescription: "Pilih pertanyaan yang sesuai untuk melihat jawabannya. Informasi kontak layanan recruitment akan diperbarui setelah dikonfirmasi oleh Tim Human Capital.",
+    helpDescription: "Pilih pertanyaan yang sesuai untuk melihat jawabannya. Informasi kontak layanan rekrutmen akan diperbarui setelah dikonfirmasi oleh Tim Human Capital.",
     questionPageTitle: "Tanya Jawab",
-    questionPageDescription: "Temukan jawaban atas pertanyaan umum seputar link personal, pengisian, dan keamanan biodata recruitment BMC.",
+    questionPageDescription: "Temukan jawaban atas pertanyaan umum seputar tautan pribadi, pengisian, dan keamanan biodata rekrutmen BMC.",
     stillQuestions: "Masih memiliki pertanyaan?",
-    stillQuestionsDescription: "Hubungi Tim Human Capital melalui kontak recruitment resmi yang diberikan kepada Anda.",
+    stillQuestionsDescription: "Hubungi Tim Human Capital melalui kontak rekrutmen resmi yang diberikan kepada Anda.",
     accessGroup: "Akses dan pengisian biodata",
     securityGroup: "Perubahan dan keamanan data",
     technicalGroup: "Kendala teknis",
     qLink: "Bagaimana cara mendapatkan link biodata?",
-    aLink: "Link biodata diberikan oleh Tim Human Capital melalui kanal komunikasi resmi yang digunakan dalam proses recruitment.",
+    aLink: "Tautan biodata diberikan oleh Tim Human Capital melalui kanal komunikasi resmi yang digunakan dalam proses rekrutmen.",
     qQr: "Bagaimana cara menggunakan QR Code?",
-    aQr: "Buka kamera ponsel, arahkan ke QR Code recruitment, lalu buka link yang muncul. Pastikan QR Code berasal dari Tim Human Capital BMC.",
+    aQr: "Buka kamera ponsel, arahkan ke QR Code rekrutmen, lalu buka tautan yang muncul. Pastikan QR Code berasal dari Tim Human Capital BMC.",
     qDraft: "Apakah biodata bisa disimpan sebagai draft?",
     aDraft: "Ya. Simpan draft jika belum selesai, lalu lanjutkan menggunakan link pribadi yang diberikan kepada Anda.",
     qBatch: "Saya menerima lebih dari satu batch. Batch mana yang harus dipilih?",
-    aBatch: "Pilih batch yang sesuai dengan informasi recruitment yang diberikan oleh Tim Human Capital. Jika masih ragu, hubungi kontak recruitment sebelum mengirim biodata.",
+    aBatch: "Pilih batch yang sesuai dengan informasi rekrutmen yang diberikan oleh Tim Human Capital. Jika masih ragu, hubungi kontak rekrutmen sebelum mengirim biodata.",
     qEdit: "Apakah biodata bisa diubah setelah dikirim?",
     aEdit: "Untuk sementara, biodata yang sudah dikirim belum dapat diubah. Jika ada kesalahan, hubungi Tim Human Capital untuk mendapatkan arahan.",
     qExpired: "Apa yang dilakukan jika link kedaluwarsa?",
@@ -110,7 +131,7 @@ const translations: Record<Language, Record<string, string>> = {
     qPage: "Halaman biodata tidak bisa dibuka. Apa yang harus saya lakukan?",
     aPage: "Periksa koneksi internet dan coba buka kembali link menggunakan browser terbaru. Jika kendala berlanjut, simpan screenshot pesan error dan hubungi Tim Human Capital.",
     qContact: "Siapa yang bisa dihubungi jika mengalami kendala?",
-    aContact: "Kontak layanan recruitment akan diisi oleh Tim Human Capital: [Nama tim] · [Email HC] · [Nomor WhatsApp/telepon] · [Jam layanan].",
+    aContact: "Kontak layanan rekrutmen akan diisi oleh Tim Human Capital: [Nama tim] · [Email HC] · [Nomor WhatsApp/telepon] · [Jam layanan].",
   },
   en: {
     recruitment: "Recruitment",
@@ -121,6 +142,28 @@ const translations: Record<Language, Record<string, string>> = {
     openMenu: "Open menu",
     language: "Language",
     homeLabel: "BMC Recruitment home",
+    mainNavigation: "Main navigation",
+    mobileNavigation: "Mobile navigation",
+    recruitmentName: "BMC Recruitment",
+    companyName: "PT Braja Mukti Cakra",
+    bmcLogoAlt: "BMC logo",
+    loadingRecruitment: "Loading recruitment",
+    galleryLabel: "BMC manufacturing facilities and processes",
+    filterToolbarLabel: "Recruitment search and filters",
+    shareText: "BMC Recruitment",
+    partnerLogoAlt: "logo",
+    socialMediaLabel: "BMC social media",
+    instagramLabel: "BMC Instagram",
+    linkedinLabel: "BMC LinkedIn",
+    faqContactEmail: "[HC email]",
+    faqContactPhone: "[Service number]",
+    officeAddressValue: "Jl. Desa Harapan Kita No. 4, Harapan Jaya, Bekasi Utara, West Java",
+    officeAddressLine1: "Jl. Desa Harapan Kita No. 4,",
+    officeAddressLine2: "Harapan Jaya Urban Village,",
+    officeAddressLine3: "North Bekasi District,",
+    officeAddressLine4: "West Java",
+    phoneLabel: "Phone:",
+    faxLabel: "Fax:",
     recruitmentYear: "BMC Recruitment 2027",
     heroTitle: "Build the future of precision manufacturing.",
     heroDescription: "Discover opportunities to grow, innovate, and contribute with PT Braja Mukti Cakra.",
@@ -188,7 +231,6 @@ const translations: Record<Language, Record<string, string>> = {
     industryValue: "Precision component manufacturing",
     website: "Website",
     companyContact: "Company contact",
-    needHelp: "Need help?",
     helpHeading: "We are here to help you get started.",
     helpDescription: "Choose a question to view its answer. Recruitment service contact information will be updated after confirmation by the Human Capital team.",
     questionPageTitle: "FAQ",
@@ -221,12 +263,22 @@ const translations: Record<Language, Record<string, string>> = {
     qContact: "Who can I contact if I have an issue?",
     aContact: "Recruitment service contacts will be provided by the Human Capital team: [Team name] · [HC email] · [WhatsApp/phone number] · [Service hours].",
   },
-};
+} as const satisfies Record<Language, Record<string, string>>;
+
+export type TranslationKey = keyof typeof translations.id;
+
+const idKeys = Object.keys(translations.id).sort();
+const enKeys = Object.keys(translations.en).sort();
+const missingInEnglish = idKeys.filter((key) => !enKeys.includes(key));
+const missingInIndonesian = enKeys.filter((key) => !idKeys.includes(key));
+if (missingInEnglish.length || missingInIndonesian.length) {
+  throw new Error(`Translation dictionary mismatch. Missing in EN: ${missingInEnglish.join(", ")}; missing in ID: ${missingInIndonesian.join(", ")}`);
+}
 
 interface LanguageContextValue {
   language: Language;
   setLanguage: (language: Language) => void;
-  t: (key: string) => string;
+  t: (key: TranslationKey) => string;
 }
 
 const LanguageContext = React.createContext<LanguageContextValue | null>(null);
@@ -234,7 +286,9 @@ const LanguageContext = React.createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = React.useState<Language>(() => {
     if (typeof window === "undefined") return "id";
-    return window.localStorage.getItem("bmc-language") === "en" ? "en" : "id";
+    const initialLanguage = window.localStorage.getItem("bmc-language") === "en" ? "en" : "id";
+    document.documentElement.lang = initialLanguage;
+    return initialLanguage;
   });
 
   const setLanguage = (nextLanguage: Language) => {
@@ -249,7 +303,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const value = React.useMemo(() => ({
     language,
     setLanguage,
-    t: (key: string) => translations[language][key] ?? key,
+    t: (key: TranslationKey) => translations[language][key],
   }), [language]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

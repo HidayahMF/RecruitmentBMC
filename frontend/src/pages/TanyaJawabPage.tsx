@@ -1,12 +1,12 @@
 import React from "react";
 import { ChevronDown, ChevronUp, Mail, Phone } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { useLanguage } from "@/lib/i18n";
+import { type TranslationKey, useLanguage } from "@/lib/i18n";
 import { SiteNavbar } from "@/components/SiteNavbar";
 
-type Question = { question: string; answer: string };
+type Question = { question: TranslationKey; answer: TranslationKey };
 
-const groupKeys = [
+const groupKeys: { title: TranslationKey; questions: Question[] }[] = [
   {
     title: "accessGroup",
     questions: [
@@ -35,7 +35,7 @@ const groupKeys = [
   },
 ];
 
-function QuestionGroup({ titleKey, questions }: { titleKey: string; questions: Question[] }) {
+function QuestionGroup({ titleKey, questions }: { titleKey: TranslationKey; questions: Question[] }) {
   const { t } = useLanguage();
   const [openQuestion, setOpenQuestion] = React.useState<number | null>(null);
 
@@ -78,7 +78,7 @@ export function TanyaJawabPage() {
            </div>
          </div>
        </section>
-        <section className="faq-contact-section border-y border-line bg-canvas"><div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-bold tracking-tight">{t("stillQuestions")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("stillQuestionsDescription")}</p></div><div className="flex flex-col gap-3 text-sm text-muted sm:flex-row"><span className="inline-flex items-center gap-2"><Mail size={16} className="text-brand" /> [Email HC]</span><span className="inline-flex items-center gap-2"><Phone size={16} className="text-brand" /> [Nomor layanan]</span></div></div></section>
+         <section className="faq-contact-section border-y border-line bg-canvas"><div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-bold tracking-tight">{t("stillQuestions")}</h2><p className="mt-2 text-sm leading-7 text-muted">{t("stillQuestionsDescription")}</p></div><div className="flex flex-col gap-3 text-sm text-muted sm:flex-row"><span className="inline-flex items-center gap-2"><Mail size={16} className="text-brand" /> {t("faqContactEmail")}</span><span className="inline-flex items-center gap-2"><Phone size={16} className="text-brand" /> {t("faqContactPhone")}</span></div></div></section>
     </main>
 
     <SiteFooter />

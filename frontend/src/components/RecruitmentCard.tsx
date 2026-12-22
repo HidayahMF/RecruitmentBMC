@@ -3,13 +3,15 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import logoMark from "../../assets/logobmcnotext.png";
-import { useLanguage } from "@/lib/i18n";
+import { type Language, useLanguage } from "@/lib/i18n";
 
 export type RecruitmentStatus = "open" | "upcoming" | "closed" | "unknown";
+type RecruitmentTextField = "title" | "position" | "department" | "location" | "recruitmentDate" | "applicationPeriod" | "deadline" | "status" | "description";
+type LocalizedRecruitmentKey = `${RecruitmentTextField}_${Language}`;
 
-export interface Recruitment {
+export type Recruitment = {
   id?: string;
-  title: string;
+  title?: string;
   position?: string;
   department?: string;
   batch?: string;
@@ -20,7 +22,8 @@ export interface Recruitment {
   status?: string;
   description?: string;
   applyUrl?: string;
-}
+  /** Optional localized fields. Legacy fields remain the explicit fallback when a translation is unavailable. */
+} & Partial<Record<LocalizedRecruitmentKey, string>>;
 
 interface RecruitmentCardProps {
   item: Recruitment;
@@ -45,6 +48,18 @@ function displayValue(value: string | undefined, fallback: string) {
   return hasValue(value) ? value : fallback;
 }
 
+export function localizedRecruitmentValue(item: Recruitment, field: RecruitmentTextField, language: Language) {
+  const localized = item[`${field}_${language}` as LocalizedRecruitmentKey];
+  if (hasValue(localized)) return localized;
+  // Backward-compatible fallback: use the legacy field only when the selected translation is absent.
+  const legacy = item[field];
+  return hasValue(legacy) ? legacy : undefined;
+}
+
+export function recruitmentIdentifier(item: Recruitment) {
+  return item.id ?? item.title ?? item.title_id ?? item.title_en ?? "recruitment";
+}
+
 function Metadata({ icon, label, value, fallback }: { icon: ReactNode; label: string; value?: string; fallback: string }) {
   return (
     <div className="flex min-w-0 items-start gap-2.5">
@@ -58,10 +73,15 @@ function Metadata({ icon, label, value, fallback }: { icon: ReactNode; label: st
 }
 
 export function RecruitmentCard({ item, status, detailUrl, onShare, shareLabel }: RecruitmentCardProps) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const canApply = status !== "upcoming" && status !== "closed";
-  const title = hasValue(item.title) ? item.title : "Recruitment BMC";
+  const title = localizedRecruitmentValue(item, "title", language) ?? t("recruitmentName");
   const applyUrl = hasValue(item.applyUrl) ? item.applyUrl : "#apply";
+  const position = localizedRecruitmentValue(item, "position", language);
+  const department = localizedRecruitmentValue(item, "department", language);
+  const location = localizedRecruitmentValue(item, "location", language);
+  const recruitmentDate = localizedRecruitmentValue(item, "recruitmentDate", language);
+  const deadline = localizedRecruitmentValue(item, "deadline", language);
   const unavailableMessage = status === "upcoming" ? t("applicationNotOpen") : status === "closed" ? t("applicationClosed") : "";
   const statusLabel = status === "open" ? t("open") : status === "upcoming" ? t("upcoming") : status === "closed" ? t("closed") : t("unknownStatus");
 
@@ -71,9 +91,9 @@ export function RecruitmentCard({ item, status, detailUrl, onShare, shareLabel }
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white p-2">
-              <img src={logoMark} alt="Logo BMC" className="max-h-full max-w-full object-contain" />
-            </div>
-            <p className="truncate text-sm font-semibold text-ink">PT Braja Mukti Cakra</p>
+            <img src={logoMark} alt={t("bmcLogoAlt")} className="max-h-full max-w-full object-contain" />
+          </div>
+            <p className="truncate text-sm font-semibold text-ink">{t("companyName")}</p>
           </div>
           <button
             type="button"
@@ -90,18 +110,18 @@ export function RecruitmentCard({ item, status, detailUrl, onShare, shareLabel }
             {statusLabel}
           </span>
           <h3 className="mt-4 break-words text-lg font-semibold leading-6 text-ink sm:text-xl">{title}</h3>
-          {(hasValue(item.position) || hasValue(item.batch) || hasValue(item.department)) && (
+          {(hasValue(position) || hasValue(item.batch) || hasValue(department)) && (
             <p className="mt-2 text-sm leading-5 text-muted">
-              {[item.position, item.department, item.batch].filter(hasValue).join(" · ")}
+            {[position, department, item.batch].filter(hasValue).join(" · ")}
             </p>
           )}
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line pb-5 pt-5">
-           <Metadata icon={<BriefcaseBusiness size={18} />} label={t("position")} value={item.position} fallback={t("unknownPosition")} />
-           <Metadata icon={<MapPin size={18} />} label={t("location")} value={item.location} fallback={t("unknownPosition")} />
-           <Metadata icon={<CalendarDays size={18} />} label={t("recruitmentDate")} value={item.recruitmentDate} fallback={t("unknownDate")} />
-           <Metadata icon={<Clock3 size={18} />} label={t("applicationDeadline")} value={item.deadline} fallback={t("unknownPosition")} />
+            <Metadata icon={<BriefcaseBusiness size={18} />} label={t("position")} value={position} fallback={t("unknownPosition")} />
+            <Metadata icon={<MapPin size={18} />} label={t("location")} value={location} fallback={t("unknownPosition")} />
+            <Metadata icon={<CalendarDays size={18} />} label={t("recruitmentDate")} value={recruitmentDate} fallback={t("unknownDate")} />
+            <Metadata icon={<Clock3 size={18} />} label={t("applicationDeadline")} value={deadline} fallback={t("unknownDate")} />
         </div>
 
         <div className="mt-auto flex flex-col gap-3 border-t border-line pt-5 sm:flex-row">

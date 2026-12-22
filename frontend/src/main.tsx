@@ -3,14 +3,13 @@ import ReactDOM from "react-dom/client";
 import AOS from "aos";
 import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RecruitmentCard, type Recruitment, type RecruitmentStatus } from "@/components/RecruitmentCard";
+import { RecruitmentCard, localizedRecruitmentValue, recruitmentIdentifier, type Recruitment, type RecruitmentStatus } from "@/components/RecruitmentCard";
 import { TanyaJawabPage } from "@/pages/TanyaJawabPage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PartnersCustomersSection } from "@/components/PartnersCustomersSection";
 import { RecruitmentDetailPage } from "@/pages/RecruitmentDetailPage";
-import { LanguageProvider, LanguageSwitcher, useLanguage } from "@/lib/i18n";
+import { LanguageProvider, useLanguage } from "@/lib/i18n";
 import { SiteNavbar } from "@/components/SiteNavbar";
-import logoWithText from "../assets/logobmcbg1.png";
 import logoMark from "../assets/logobmcnotext.png";
 import heroImageOne from "../assets/bmc2.jpg";
 import heroImageTwo from "../assets/EXHGASLINEEGR.png";
@@ -30,6 +29,7 @@ function usableValue(value?: string) {
 // so no additional or fabricated opportunities are added here.
 const recruitment: Recruitment = {
   id: "bmc-recruitment-2027",
+  // Legacy values remain supported; add *_id and *_en fields when source data provides translations.
   title: "BMC Recruitment 2027",
   position: "[Isi posisi]",
   location: "[Isi lokasi]",
@@ -39,12 +39,12 @@ const recruitment: Recruitment = {
   status: "[Isi status]",
   description: "[Isi deskripsi singkat recruitment]",
 };
-const recruitments: Recruitment[] = [recruitment].filter((item) => usableValue(item.title));
+const recruitments: Recruitment[] = [recruitment].filter((item) => Boolean(item.title || item.title_id || item.title_en));
 
 const pageSize = 6;
 
-function getStatus(item: Recruitment): RecruitmentStatus {
-  const status = item.status?.trim().toLowerCase();
+function getStatus(item: Recruitment, language: "id" | "en"): RecruitmentStatus {
+  const status = localizedRecruitmentValue(item, "status", language)?.trim().toLowerCase();
   if (!status || placeholderPattern.test(status)) return "unknown";
   if (status.includes("open") || status.includes("buka")) return "open";
   if (status.includes("upcoming") || status.includes("segera") || status.includes("akan")) return "upcoming";
@@ -52,13 +52,20 @@ function getStatus(item: Recruitment): RecruitmentStatus {
   return "unknown";
 }
 
-function clean(item: Recruitment, key: keyof Recruitment) {
-  const value = item[key];
+function clean(item: Recruitment, key: "department" | "recruitmentDate" | "deadline", language: "id" | "en") {
+  const value = key === "department" ? localizedRecruitmentValue(item, key, language) : localizedRecruitmentValue(item, key, language);
   return typeof value === "string" && usableValue(value) ? value : "";
 }
 
-function formatSearchText(item: Recruitment) {
-  return [item.title, item.position, item.batch, item.department, item.location, item.description]
+function formatSearchText(item: Recruitment, language: "id" | "en") {
+  return [
+    localizedRecruitmentValue(item, "title", language),
+    localizedRecruitmentValue(item, "position", language),
+    item.batch,
+    localizedRecruitmentValue(item, "department", language),
+    localizedRecruitmentValue(item, "location", language),
+    localizedRecruitmentValue(item, "description", language),
+  ]
     .map((value) => (typeof value === "string" && usableValue(value) ? value : ""))
     .join(" ")
     .toLowerCase();
@@ -70,9 +77,9 @@ function parseDate(value?: string) {
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
 
-function LoadingGrid() {
+function LoadingGrid({ label }: { label: string }) {
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3" aria-label="Memuat recruitment">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3" aria-label={label}>
       {Array.from({ length: 3 }, (_, index) => (
         <div key={index} className="h-[360px] animate-pulse rounded-xl border border-line bg-white p-6" aria-hidden="true">
           <div className="h-11 w-11 rounded-lg bg-slate-100" />
@@ -90,7 +97,7 @@ function LoadingGrid() {
 }
 
 function App() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [query, setQuery] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState("all");
   const [departmentFilter, setDepartmentFilter] = React.useState("all");
@@ -135,24 +142,31 @@ function App() {
     AOS.refresh();
   }, []);
 
-  const departments = Array.from(new Set(recruitments.map((item) => clean(item, "department")).filter(Boolean)));
+  const departments = Array.from(new Set(recruitments.map((item) => clean(item, "department", language)).filter(Boolean)));
 
   const filteredRecruitments = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const result = recruitments.filter((item) => {
-      const matchesQuery = !normalizedQuery || formatSearchText(item).includes(normalizedQuery);
-      const matchesStatus = statusFilter === "all" || getStatus(item) === statusFilter;
-      const matchesDepartment = departmentFilter === "all" || clean(item, "department") === departmentFilter;
+      const matchesQuery = !normalizedQuery || formatSearchText(item, language).includes(normalizedQuery);
+      const matchesStatus = statusFilter === "all" || getStatus(item, language) === statusFilter;
+      const matchesDepartment = departmentFilter === "all" || clean(item, "department", language) === departmentFilter;
       return matchesQuery && matchesStatus && matchesDepartment;
     });
 
-    return [...result].sort((a, b) => {
-      if (sortBy === "deadline") return parseDate(a.deadline) - parseDate(b.deadline);
-      return parseDate(b.recruitmentDate) - parseDate(a.recruitmentDate);
+       return [...result].sort((a, b) => {
+       if (sortBy === "deadline") return parseDate(localizedRecruitmentValue(a, "deadline", language)) - parseDate(localizedRecruitmentValue(b, "deadline", language));
+       return parseDate(localizedRecruitmentValue(b, "recruitmentDate", language)) - parseDate(localizedRecruitmentValue(a, "recruitmentDate", language));
     });
-  }, [departmentFilter, query, sortBy, statusFilter]);
+  }, [departmentFilter, language, query, sortBy, statusFilter]);
 
   React.useEffect(() => setPage(1), [departmentFilter, query, sortBy, statusFilter]);
+
+  React.useEffect(() => {
+    // Department labels may be localized in source data; clear a stale display-value filter when the language changes.
+    setDepartmentFilter("all");
+    setDraftDepartmentFilter("all");
+    setPage(1);
+  }, [language]);
 
   React.useEffect(() => {
     if (!filterOpen) return;
@@ -201,10 +215,10 @@ function App() {
     const shareUrl = `${window.location.origin}${window.location.pathname}#recruitment`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: item.title, text: "Recruitment BMC", url: shareUrl });
+        await navigator.share({ title: localizedRecruitmentValue(item, "title", language) ?? t("recruitmentName"), text: t("shareText"), url: shareUrl });
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(shareUrl);
-        setShareFeedbackId(item.id ?? item.title);
+        setShareFeedbackId(recruitmentIdentifier(item));
         window.setTimeout(() => setShareFeedbackId(null), 1800);
       }
     } catch {
@@ -215,8 +229,8 @@ function App() {
    if (window.location.pathname === "/tanya-jawab") return <TanyaJawabPage />;
   const detailMatch = window.location.pathname.match(/^\/recruitment\/([^/]+)$/);
   if (detailMatch) {
-    const detailItem = recruitments.find((item) => (item.id ?? item.title) === decodeURIComponent(detailMatch[1]));
-    return <RecruitmentDetailPage item={detailItem} status={detailItem ? getStatus(detailItem) : "unknown"} />;
+    const detailItem = recruitments.find((item) => recruitmentIdentifier(item) === decodeURIComponent(detailMatch[1]));
+    return <RecruitmentDetailPage item={detailItem} status={detailItem ? getStatus(detailItem, language) : "unknown"} />;
   }
 
   return (
@@ -224,13 +238,13 @@ function App() {
        <SiteNavbar activePage="recruitment" />
 
       <main id="top">
-        <section className="hero-text" data-aos="fade-up" data-aos-duration="900">
+               <section className="hero-text" data-aos="fade-up" data-aos-duration="900">
           <div className="mx-auto flex min-h-[560px] max-w-[1280px] items-center justify-center px-5 py-24 text-center lg:min-h-[640px] lg:px-8 lg:py-32">
             <div className="max-w-5xl">
               <p className="mx-auto mb-7 flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">{t("recruitmentYear")}</p>
               <h1 className="editorial-title display-balance text-[clamp(3rem,8vw,7rem)] text-ink">{t("heroTitle")}</h1>
               <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-muted sm:text-xl">{t("heroDescription")}</p>
-              <div className="hero-gallery mt-16" aria-label="Fasilitas dan proses manufaktur BMC">
+               <div className="hero-gallery mt-16" aria-label={t("galleryLabel")}>
                 <div className="hero-gallery-track">
                   {[heroImageOne, heroImageTwo, heroImageThree, heroImageFour, heroImageFive].map((image, index) => <div key={image} className="hero-gallery-item"><img src={image} alt={`${t("facilityAlt")} ${index + 1}`} /></div>)}
                 </div>
@@ -246,7 +260,7 @@ function App() {
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">{t("careerDescription")}</p>
           </div>
 
-          <div ref={filterToolbarRef} className="relative mt-6 flex min-w-0 items-center gap-3" aria-label="Pencarian dan filter recruitment">
+           <div ref={filterToolbarRef} className="relative mt-6 flex min-w-0 items-center gap-3" aria-label={t("filterToolbarLabel")}>
               <label className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-white px-3 h-11 transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/10">
                 <Search size={17} className="shrink-0 text-muted" aria-hidden="true" />
                  <span className="sr-only">{t("searchRecruitment")}</span>
@@ -271,11 +285,11 @@ function App() {
           </div>
 
           <div className="mt-4">
-            {isLoading ? <LoadingGrid /> : visibleRecruitments.length > 0 ? (
+             {isLoading ? <LoadingGrid label={t("loadingRecruitment")} /> : visibleRecruitments.length > 0 ? (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {visibleRecruitments.map((item) => {
-                  const itemId = item.id ?? item.title;
-                  return <div key={itemId} className="min-w-0"><RecruitmentCard item={item} status={getStatus(item)} detailUrl={`/recruitment/${encodeURIComponent(itemId)}`} onShare={() => shareRecruitment(item)} shareLabel={shareFeedbackId === itemId ? t("shareCopied") : `${t("share")} ${item.title}`} /></div>;
+                   const itemId = recruitmentIdentifier(item);
+                   return <div key={itemId} className="min-w-0"><RecruitmentCard item={item} status={getStatus(item, language)} detailUrl={`/recruitment/${encodeURIComponent(itemId)}`} onShare={() => shareRecruitment(item)} shareLabel={shareFeedbackId === itemId ? t("shareCopied") : `${t("share")} ${localizedRecruitmentValue(item, "title", language) ?? t("recruitmentName")}`} /></div>;
                 })}
               </div>
             ) : (

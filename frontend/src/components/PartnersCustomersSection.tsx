@@ -36,10 +36,11 @@ const partners: Partner[] = [
 ];
 
 function PartnerCard({ partner }: { partner: Partner }) {
+  const { t } = useLanguage();
   return (
-    <div className="partner-logo-card" title={partner.name}>
+       <div className="partner-logo-card" title={partner.name}>
       <div className="partner-logo-image-wrap">
-        <img src={partner.image} alt={`${partner.name} logo`} className="partner-logo-image" />
+         <img src={partner.image} alt={`${partner.name} ${t("partnerLogoAlt")}`} className="partner-logo-image" />
       </div>
       <p className="partner-logo-name">{partner.name}</p>
     </div>

@@ -13,26 +13,26 @@ export function SiteFooter() {
         <div>
           <p className="mb-6 text-xs font-bold uppercase tracking-[.24em] text-white">{t("office")}</p>
           <address className="not-italic text-base font-medium leading-8 text-white">
-            Jl. Desa Harapan Kita No. 4,<br />
-            Kelurahan Harapan Jaya,<br />
-            Kecamatan Bekasi Utara,<br />
-            Jawa Barat
+             {t("officeAddressLine1")}<br />
+             {t("officeAddressLine2")}<br />
+             {t("officeAddressLine3")}<br />
+             {t("officeAddressLine4")}
           </address>
         </div>
 
         <div className="flex flex-col items-center text-center">
           <img
             src={logoWithText}
-            alt="Braja Mukti Cakra"
+             alt={t("companyName")}
             className="h-[72px] w-auto max-w-[240px] object-contain brightness-0 invert"
           />
           <p className="mt-6 text-xs font-bold uppercase tracking-[.3em] text-white">{t("precisionValue")}</p>
-          <div className="mt-8 flex items-center gap-4" aria-label="Social media BMC">
+           <div className="mt-8 flex items-center gap-4" aria-label={t("socialMediaLabel")}>
             <a
               href={instagramUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram BMC"
+               aria-label={t("instagramLabel")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <Instagram size={18} strokeWidth={1.7} />
@@ -41,7 +41,7 @@ export function SiteFooter() {
               href={linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn BMC"
+               aria-label={t("linkedinLabel")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10"
             >
               <Linkedin size={18} strokeWidth={1.7} />
@@ -58,11 +58,11 @@ export function SiteFooter() {
             </a>
             <a href="tel:+62218871836" className="inline-flex items-center gap-3 transition-colors hover:text-white">
               <Phone size={18} className="shrink-0 text-white" />
-              Telp: (62-21) 8871836
+               {t("phoneLabel")} (62-21) 8871836
             </a>
             <a href="tel:+62218878949" className="inline-flex items-center gap-3 transition-colors hover:text-white">
               <Phone size={18} className="shrink-0 text-white" />
-              Fax: (62-21) 8878949
+               {t("faxLabel")} (62-21) 8878949
             </a>
             <a href="https://bmc.co.id" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-white">
               <Globe2 size={18} className="shrink-0 text-white" />
