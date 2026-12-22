@@ -60,14 +60,16 @@ function PartnerTrack({ items }: { items: Partner[] }) {
 
 export function PartnersCustomersSection() {
   return (
-    <section id="partners" className="partners-section border-y border-line bg-white py-20 lg:py-24">
+    <section id="partners" className="partners-section border-y border-line bg-white py-20 lg:py-24" data-aos="fade-up">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[.28em] text-ink">Strategic partnerships</p>
-          <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight text-ink sm:text-4xl">
-            Our Partners &amp; Customers
+          <p className="mx-auto flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">OUR PARTNERS</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Stronger Together.
           </h2>
-          <div className="mx-auto mt-4 h-0.5 w-10 bg-amber-500" />
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted sm:text-base">
+            Building the future of automotive manufacturing.
+          </p>
         </div>
 
         <div className="mt-9 flex flex-wrap items-start justify-center gap-8 text-center sm:gap-14">
