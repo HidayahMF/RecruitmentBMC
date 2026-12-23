@@ -7,6 +7,8 @@ import logoMark from "../../assets/logobmcnotext.png";
 import logoWithText from "../../assets/logobmcbg1.png";
 import { LanguageSwitcher, useLanguage } from "@/lib/i18n";
 import { localizedRecruitmentValue } from "@/components/RecruitmentCard";
+import { applicantApi } from "@/applicant/services/applicantApi";
+import { recruitmentIdentifier } from "@/components/RecruitmentCard";
 
 interface RecruitmentDetailPageProps {
   item?: Recruitment;
@@ -37,8 +39,8 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
   const recruitmentDate = item ? localizedRecruitmentValue(item, "recruitmentDate", language) : undefined;
   const deadline = item ? localizedRecruitmentValue(item, "deadline", language) : undefined;
   const description = item ? localizedRecruitmentValue(item, "description", language) : undefined;
-  const canApply = Boolean(item) && status !== "upcoming" && status !== "closed";
-  const applyUrl = hasValue(item?.applyUrl) ? item?.applyUrl : "#apply";
+  const canApply = Boolean(item) && status === "open";
+  const applyUrl = item ? `/apply/${encodeURIComponent(recruitmentIdentifier(item))}` : "";
   const unavailableMessage = status === "upcoming" ? t("applicationNotOpen") : status === "closed" ? t("applicationClosed") : "";
   const statusLabel = status === "open" ? t("open") : status === "upcoming" ? t("upcoming") : status === "closed" ? t("closed") : t("unknownStatus");
 
@@ -100,7 +102,12 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button asChild className={`min-h-11 sm:min-w-[166px] ${!canApply ? "cursor-not-allowed opacity-60" : ""}`} disabled={!canApply} title={unavailableMessage || undefined}>
-                  <a href={canApply ? applyUrl : undefined} aria-disabled={!canApply} onClick={(event) => !canApply && event.preventDefault()}>{t("applyNow")} <ArrowRight size={16} /></a>
+                   <a href={canApply ? applyUrl : undefined} aria-disabled={!canApply} onClick={async (event) => {
+                     if (!canApply) { event.preventDefault(); return; }
+                     event.preventDefault();
+                     try { const session = await applicantApi.me(); window.location.href = session.authenticated ? applyUrl : `/login?returnTo=${encodeURIComponent(applyUrl)}`; }
+                     catch { window.location.href = `/login?returnTo=${encodeURIComponent(applyUrl)}`; }
+                   }}>{t("applyNow")} <ArrowRight size={16} /></a>
                 </Button>
                  <button type="button" onClick={share} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-muted transition-colors hover:border-brand hover:text-brand"><Share2 size={17} /> {t("share")}</button>
                 {unavailableMessage && <span className="text-xs text-muted">{unavailableMessage}</span>}

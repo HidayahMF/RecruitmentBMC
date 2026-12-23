@@ -3,6 +3,10 @@ import { config } from "./config/env.js";
 import { corsMiddleware } from "./middleware/cors.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import opportunitiesRoutes from "./routes/opportunities.routes.js";
+import hcAuthRoutes from "./routes/hc-auth.routes.js";
+import hcRoutes from "./routes/hc.routes.js";
+import applicantAuthRoutes from "./routes/applicant-auth.routes.js";
+import applicantApplicationRoutes from "./routes/applicant-application.routes.js";
 
 export function createApp() {
   const app = express();
@@ -20,6 +24,10 @@ export function createApp() {
   });
 
   app.use("/api/v1", opportunitiesRoutes);
+  app.use("/api/v1/auth", applicantAuthRoutes);
+  app.use("/api/v1/applications", applicantApplicationRoutes);
+  app.use("/api/v1/hc/auth", hcAuthRoutes);
+  app.use("/api/v1/hc", hcRoutes);
   app.use(notFoundHandler);
   app.use(errorHandler);
 

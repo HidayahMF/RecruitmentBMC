@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import logoMark from "../../assets/logobmcnotext.png";
 import { type Language, useLanguage } from "@/lib/i18n";
+import { applicantApi } from "@/applicant/services/applicantApi";
 
 export type RecruitmentStatus = "open" | "upcoming" | "closed" | "unknown";
 type RecruitmentTextField = "title" | "position" | "department" | "location" | "recruitmentDate" | "applicationPeriod" | "deadline" | "status" | "description";
@@ -74,9 +75,9 @@ function Metadata({ icon, label, value, fallback }: { icon: ReactNode; label: st
 
 export function RecruitmentCard({ item, status, detailUrl, onShare, shareLabel }: RecruitmentCardProps) {
   const { language, t } = useLanguage();
-  const canApply = status !== "upcoming" && status !== "closed";
+  const canApply = status === "open";
   const title = localizedRecruitmentValue(item, "title", language) ?? t("recruitmentName");
-  const applyUrl = hasValue(item.applyUrl) ? item.applyUrl : "#apply";
+  const applyUrl = `/apply/${encodeURIComponent(recruitmentIdentifier(item))}`;
   const position = localizedRecruitmentValue(item, "position", language);
   const department = localizedRecruitmentValue(item, "department", language);
   const location = localizedRecruitmentValue(item, "location", language);
@@ -131,8 +132,13 @@ export function RecruitmentCard({ item, status, detailUrl, onShare, shareLabel }
           >
              {t("detail")}
           </a>
-          <Button asChild className={`min-h-11 flex-1 ${!canApply ? "cursor-not-allowed opacity-60" : ""}`} disabled={!canApply} title={unavailableMessage || undefined}>
-             <a href={canApply ? applyUrl : undefined} aria-disabled={!canApply} aria-label={unavailableMessage ? `${t("applyNow")}. ${unavailableMessage}` : t("applyNow")} onClick={(event) => !canApply && event.preventDefault()}>
+           <Button asChild className={`min-h-11 flex-1 ${!canApply ? "cursor-not-allowed opacity-60" : ""}`} disabled={!canApply} title={unavailableMessage || undefined}>
+             <a href={canApply ? applyUrl : undefined} aria-disabled={!canApply} aria-label={unavailableMessage ? `${t("applyNow")}. ${unavailableMessage}` : t("applyNow")} onClick={async (event) => {
+               if (!canApply) { event.preventDefault(); return; }
+               event.preventDefault();
+               try { const session = await applicantApi.me(); window.location.href = session.authenticated ? applyUrl : `/login?returnTo=${encodeURIComponent(applyUrl)}`; }
+               catch { window.location.href = `/login?returnTo=${encodeURIComponent(applyUrl)}`; }
+             }}>
                {t("applyNow")}
             </a>
           </Button>

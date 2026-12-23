@@ -10,6 +10,13 @@ import { PartnersCustomersSection } from "@/components/PartnersCustomersSection"
 import { RecruitmentDetailPage } from "@/pages/RecruitmentDetailPage";
 import { LanguageProvider, useLanguage } from "@/lib/i18n";
 import { SiteNavbar } from "@/components/SiteNavbar";
+import { HCLoginPage } from "@/hc/components/HCLoginPage";
+import { HCDashboardPage } from "@/hc/pages/HCDashboardPage";
+import { hcApi } from "@/hc/services/hcApi";
+import type { HCAuthUser } from "@/hc/types";
+import { ApplicantLoginPage } from "@/applicant/pages/ApplicantLoginPage";
+import { ApplicantApplicationPage } from "@/applicant/pages/ApplicantApplicationPage";
+import { ApplicantDashboardPage } from "@/applicant/pages/ApplicantDashboardPage";
 import logoMark from "../assets/logobmcnotext.png";
 import heroImageOne from "../assets/bmc2.jpg";
 import heroImageTwo from "../assets/EXHGASLINEEGR.png";
@@ -46,7 +53,9 @@ const pageSize = 6;
 function getStatus(item: Recruitment, language: "id" | "en"): RecruitmentStatus {
   const status = localizedRecruitmentValue(item, "status", language)?.trim().toLowerCase();
   if (!status || placeholderPattern.test(status)) return "unknown";
-  if (status.includes("open") || status.includes("buka")) return "open";
+  const period = localizedRecruitmentValue(item, "applicationPeriod", language);
+  const hasKnownPeriod = usableValue(period) || (usableValue(item.recruitmentDate) && usableValue(item.deadline));
+  if ((status.includes("open") || status.includes("active") || status.includes("buka")) && hasKnownPeriod) return "open";
   if (status.includes("upcoming") || status.includes("segera") || status.includes("akan")) return "upcoming";
   if (status.includes("closed") || status.includes("tutup")) return "closed";
   return "unknown";
@@ -94,6 +103,28 @@ function LoadingGrid({ label }: { label: string }) {
       ))}
     </div>
   );
+}
+
+function HCEntry() {
+  const [user, setUser] = React.useState<HCAuthUser | null>(null);
+  const [checkingSession, setCheckingSession] = React.useState(true);
+  React.useEffect(() => {
+    let active = true;
+    hcApi.getSession().then((result) => {
+      if (active) setUser(result.authenticated && result.user ? result.user : null);
+    }).catch((error: unknown) => {
+      if (active) {
+        setUser(null);
+      }
+    }).finally(() => {
+      if (active) setCheckingSession(false);
+    });
+    return () => { active = false; };
+  }, []);
+  if (checkingSession) return <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-muted">Memeriksa session HC...</div>;
+  return user
+    ? <HCDashboardPage user={user} onLogout={async () => { await hcApi.logout().catch(() => undefined); setUser(null); }} />
+    : <HCLoginPage onAuthenticated={setUser} />;
 }
 
 function App() {
@@ -226,12 +257,21 @@ function App() {
     }
   };
 
+   if (window.location.pathname === "/hc" || window.location.pathname.startsWith("/hc/")) return <HCEntry />;
+   if (window.location.pathname === "/login") return <ApplicantLoginPage />;
+   if (window.location.pathname === "/dashboard") return <ApplicantDashboardPage />;
    if (window.location.pathname === "/tanya-jawab") return <TanyaJawabPage />;
   const detailMatch = window.location.pathname.match(/^\/recruitment\/([^/]+)$/);
-  if (detailMatch) {
+   if (detailMatch) {
     const detailItem = recruitments.find((item) => recruitmentIdentifier(item) === decodeURIComponent(detailMatch[1]));
     return <RecruitmentDetailPage item={detailItem} status={detailItem ? getStatus(detailItem, language) : "unknown"} />;
-  }
+   }
+   const applicationMatch = window.location.pathname.match(/^\/apply\/([^/]+)$/);
+   if (applicationMatch) {
+     const recruitmentId = decodeURIComponent(applicationMatch[1]);
+     const applicationItem = recruitments.find((item) => recruitmentIdentifier(item) === recruitmentId);
+     return <ApplicantApplicationPage item={applicationItem} status={applicationItem ? getStatus(applicationItem, language) : "unknown"} recruitmentId={recruitmentId} />;
+   }
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
