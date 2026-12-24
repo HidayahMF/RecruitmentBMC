@@ -6,13 +6,16 @@ export interface ApplicantUser {
 
 const API_ROOT = "/api/v1/auth";
 const APPLICATION_API_ROOT = "/api/v1/applications";
+const OPPORTUNITY_API_ROOT = "/api/v1/opportunities";
 
 export type ApplicantRecruitment = {
   id: string;
   title: string;
-  status: string;
-  application_start_at: string;
-  application_end_at: string;
+  status: "active" | "upcoming" | "closed" | string;
+  application_start_at: string | null;
+  application_end_at: string | null;
+  position?: string | null;
+  location?: string | null;
 };
 
 export type ApplicantApplicationSummary = {
@@ -57,6 +60,24 @@ async function applicationRequest<T>(path: string, options?: RequestInit): Promi
   return body as T;
 }
 
+async function opportunityRequest<T>(path = "", options?: RequestInit): Promise<T> {
+  const response = await fetch(`${OPPORTUNITY_API_ROOT}${path}`, {
+    ...options,
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+  });
+  const body: unknown = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = typeof body === "object" && body !== null && "message" in body && typeof body.message === "string"
+      ? body.message
+      : "Daftar recruitment belum dapat dimuat.";
+    const error = new Error(message);
+    (error as Error & { status?: number }).status = response.status;
+    throw error;
+  }
+  return body as T;
+}
+
 export const applicantApi = {
   loginWithGoogle(credential: string) {
     return request<{ user: ApplicantUser }>("/google", { method: "POST", body: JSON.stringify({ credential }) });
@@ -66,6 +87,9 @@ export const applicantApi = {
   },
   me() {
     return request<{ authenticated: boolean; user?: ApplicantUser }>("/me");
+  },
+  listRecruitments() {
+    return opportunityRequest<{ items: ApplicantRecruitment[]; message?: string }>();
   },
   listApplications(limit = 50) {
     return applicationRequest<{ items: ApplicantApplicationSummary[]; hasMore: boolean; limit: number }>(`/?limit=${limit}`);

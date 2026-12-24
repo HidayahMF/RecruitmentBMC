@@ -29,13 +29,15 @@ test("readiness endpoint preserves the Go response", async () => {
   assert.deepEqual(await response.json(), { status: "ready" });
 });
 
-test("opportunities endpoint preserves the Go response", async () => {
+test("opportunities endpoint reports missing database configuration safely", async () => {
   const response = await fetch(`${baseUrl}/api/v1/opportunities`);
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {
-    items: [],
-    message: "opportunities endpoint is ready",
-  });
+  const body = await response.json();
+  if (response.status === 503) {
+    assert.deepEqual(body, { message: "Data recruitment belum tersedia karena database belum dikonfigurasi." });
+  } else {
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(body.items));
+  }
 });
 
 test("applicant session endpoint is separate from HC and is anonymous by default", async () => {

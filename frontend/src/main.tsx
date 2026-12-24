@@ -17,6 +17,7 @@ import type { HCAuthUser } from "@/hc/types";
 import { ApplicantLoginPage } from "@/applicant/pages/ApplicantLoginPage";
 import { ApplicantApplicationPage } from "@/applicant/pages/ApplicantApplicationPage";
 import { ApplicantDashboardPage } from "@/applicant/pages/ApplicantDashboardPage";
+import { applicantApi } from "@/applicant/services/applicantApi";
 import logoMark from "../assets/logobmcnotext.png";
 import heroImageOne from "../assets/bmc2.jpg";
 import heroImageTwo from "../assets/EXHGASLINEEGR.png";
@@ -31,22 +32,6 @@ const placeholderPattern = /^\[.*\]$/;
 function usableValue(value?: string) {
   return Boolean(value && value.trim() && !placeholderPattern.test(value.trim()));
 }
-
-// This is the existing public recruitment shape. The API currently returns an empty list,
-// so no additional or fabricated opportunities are added here.
-const recruitment: Recruitment = {
-  id: "bmc-recruitment-2027",
-  // Legacy values remain supported; add *_id and *_en fields when source data provides translations.
-  title: "BMC Recruitment 2027",
-  position: "[Isi posisi]",
-  location: "[Isi lokasi]",
-  recruitmentDate: "[Isi tanggal recruitment]",
-  applicationPeriod: "[Isi periode pengisian]",
-  deadline: "[Isi batas akhir pengisian]",
-  status: "[Isi status]",
-  description: "[Isi deskripsi singkat recruitment]",
-};
-const recruitments: Recruitment[] = [recruitment].filter((item) => Boolean(item.title || item.title_id || item.title_en));
 
 const pageSize = 6;
 
@@ -129,6 +114,7 @@ function HCEntry() {
 
 function App() {
   const { language, t } = useLanguage();
+  const isRecruitmentPage = window.location.pathname === "/recruitment";
   const [query, setQuery] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState("all");
   const [departmentFilter, setDepartmentFilter] = React.useState("all");
@@ -140,6 +126,9 @@ function App() {
   const [page, setPage] = React.useState(1);
   const [shareFeedbackId, setShareFeedbackId] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
+  const [recruitments, setRecruitments] = React.useState<Recruitment[]>([]);
+  const [recruitmentsError, setRecruitmentsError] = React.useState("");
+  const [recruitmentsEmptyMessage, setRecruitmentsEmptyMessage] = React.useState("Belum ada recruitment aktif.");
   const faviconReady = React.useRef(false);
   const filterToolbarRef = React.useRef<HTMLDivElement>(null);
 
@@ -157,8 +146,33 @@ function App() {
   }, []);
 
   React.useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setIsLoading(false));
-    return () => window.cancelAnimationFrame(frame);
+    let active = true;
+    const isPublicRecruitmentRoute = window.location.pathname === "/"
+      || window.location.pathname === "/recruitment"
+      || /^\/apply\/[^/]+$/.test(window.location.pathname)
+      || /^\/recruitment\/[^/]+$/.test(window.location.pathname);
+    if (!isPublicRecruitmentRoute) {
+      setIsLoading(false);
+      return () => { active = false; };
+    }
+    applicantApi.listRecruitments().then((result) => {
+      if (!active) return;
+      setRecruitments(result.items.map((item) => ({
+        id: item.id,
+        title: item.title,
+        status: item.status,
+        recruitmentDate: item.application_start_at ?? undefined,
+        deadline: item.application_end_at ?? undefined,
+      })));
+      if (result.items.length === 0) setRecruitmentsEmptyMessage(result.message || "Belum ada recruitment aktif.");
+    }).catch((error: unknown) => {
+      if (active) {
+        setRecruitmentsError(error instanceof Error ? error.message : "Data recruitment belum dapat dimuat.");
+      }
+    }).finally(() => {
+      if (active) setIsLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   React.useEffect(() => {
@@ -261,7 +275,7 @@ function App() {
    if (window.location.pathname === "/login") return <ApplicantLoginPage />;
    if (window.location.pathname === "/dashboard") return <ApplicantDashboardPage />;
    if (window.location.pathname === "/tanya-jawab") return <TanyaJawabPage />;
-  const detailMatch = window.location.pathname.match(/^\/recruitment\/([^/]+)$/);
+   const detailMatch = window.location.pathname.match(/^\/recruitment\/([^/]+)$/);
    if (detailMatch) {
     const detailItem = recruitments.find((item) => recruitmentIdentifier(item) === decodeURIComponent(detailMatch[1]));
     return <RecruitmentDetailPage item={detailItem} status={detailItem ? getStatus(detailItem, language) : "unknown"} />;
@@ -275,10 +289,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-       <SiteNavbar activePage="recruitment" />
+        <SiteNavbar activePage="recruitment" homeHref={isRecruitmentPage ? "/" : "#top"} recruitmentHref={isRecruitmentPage ? "/recruitment" : undefined} />
 
       <main id="top">
-               <section className="hero-text" data-aos="fade-up" data-aos-duration="900">
+                {!isRecruitmentPage && <section className="hero-text" data-aos="fade-up" data-aos-duration="900">
           <div className="mx-auto flex min-h-[560px] max-w-[1280px] items-center justify-center px-5 py-24 text-center lg:min-h-[640px] lg:px-8 lg:py-32">
             <div className="max-w-5xl">
               <p className="mx-auto mb-7 flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">{t("recruitmentYear")}</p>
@@ -291,9 +305,9 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
+         </section>}
 
-        <section id="recruitment" className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24" data-aos="fade-up">
+         <section id="recruitment" className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24" data-aos="fade-up">
           <p className="mx-auto flex w-fit rounded-lg bg-brand px-3 py-1.5 text-center text-sm font-bold uppercase tracking-[.18em] text-white">{t("openRecruitment")}</p>
           <div className="mx-auto mt-3 max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("careerHeading")}</h2>
@@ -324,8 +338,8 @@ function App() {
              <p><span className="font-semibold text-ink">{filteredRecruitments.length}</span> {t("recruitmentFound")}</p>
           </div>
 
-          <div className="mt-4">
-             {isLoading ? <LoadingGrid label={t("loadingRecruitment")} /> : visibleRecruitments.length > 0 ? (
+           <div className="mt-4">
+              {isLoading ? <LoadingGrid label={t("loadingRecruitment")} /> : recruitmentsError ? <div className="border border-red-200 bg-red-50 px-6 py-12 text-center text-sm text-red-800">{recruitmentsError}</div> : visibleRecruitments.length > 0 ? (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {visibleRecruitments.map((item) => {
                    const itemId = recruitmentIdentifier(item);
@@ -335,7 +349,7 @@ function App() {
             ) : (
               <div className="border border-dashed border-line bg-white px-6 py-12 text-center">
                 <h3 className="text-lg font-semibold text-ink">{t("recruitmentNotFound")}</h3>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">{t("noRecruitmentHint")}</p>
+                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">{recruitmentsEmptyMessage || t("noRecruitmentHint")}</p>
                 {hasFilters && <button type="button" onClick={resetFilters} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:border-brand hover:text-brand"><RotateCcw size={15} /> {t("resetFilter")}</button>}
               </div>
             )}

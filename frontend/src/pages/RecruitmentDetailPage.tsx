@@ -63,7 +63,7 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
           <header className="border-b border-line bg-white">
             <div className="mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-5 lg:px-8"><a href="/" aria-label={t("homeLabel")}><img src={logoWithText} alt={t("companyName")} className="h-14 w-auto max-w-[250px] object-contain object-left" /></a><LanguageSwitcher /></div>
           </header>
-        <main className="mx-auto max-w-[1280px] px-5 py-20 text-center lg:px-8"><h1 className="text-2xl font-semibold">{t("recruitmentNotFound")}</h1><p className="mt-3 text-sm text-muted">{t("recruitmentNotAvailable")}</p><a href="/#recruitment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16} /> {t("backRecruitment")}</a></main>
+        <main className="mx-auto max-w-[1280px] px-5 py-20 text-center lg:px-8"><h1 className="text-2xl font-semibold">{t("recruitmentNotFound")}</h1><p className="mt-3 text-sm text-muted">{t("recruitmentNotAvailable")}</p><a href="/recruitment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><ArrowLeft size={16} /> {t("backRecruitment")}</a></main>
       </div>
     );
   }
@@ -73,7 +73,7 @@ export function RecruitmentDetailPage({ item, status }: RecruitmentDetailPagePro
         <header className="border-b border-line bg-white">
           <div className="mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-5 lg:px-8">
             <a href="/" aria-label={t("homeLabel")}><img src={logoWithText} alt={t("companyName")} className="h-14 w-auto max-w-[250px] object-contain object-left" /></a>
-            <div className="flex items-center gap-4"><LanguageSwitcher /><a href="/#recruitment" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-brand"><ArrowLeft size={16} /> {t("back")}</a></div>
+            <div className="flex items-center gap-4"><LanguageSwitcher /><a href="/recruitment" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-brand"><ArrowLeft size={16} /> {t("back")}</a></div>
           </div>
         </header>
 

@@ -54,8 +54,9 @@ export function ApplicantLoginPage() {
           finally { if (!cancelled) setLoading(false); }
         },
       });
-      googleButtonRef.current.replaceChildren();
-      window.google.accounts.id.renderButton(googleButtonRef.current, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width: 360 });
+       googleButtonRef.current.replaceChildren();
+       const buttonWidth = Math.min(360, Math.max(240, googleButtonRef.current.clientWidth || 360));
+       window.google.accounts.id.renderButton(googleButtonRef.current, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width: buttonWidth });
     };
     const existing = document.querySelector<HTMLScriptElement>('script[data-google-identity="true"]');
     if (existing) { existing.addEventListener("load", render); render(); return () => { cancelled = true; existing.removeEventListener("load", render); }; }
@@ -66,5 +67,5 @@ export function ApplicantLoginPage() {
     return () => { cancelled = true; window.google?.accounts.id.cancel(); };
   }, []);
 
-  return <ApplicantAuthLayout title="Login pelamar" description="Masuk untuk mengakses akun recruitment Anda."><div className="grid gap-5"><p className="text-center text-sm font-semibold text-ink">Lanjutkan dengan Google</p><div className="flex min-h-11 justify-center" ref={googleButtonRef} />{loading && <p className="text-center text-sm text-muted">Memproses login Google...</p>}{feedback && <AuthNotice error>{feedback}</AuthNotice>}<p className="text-center text-xs leading-5 text-muted">Dengan melanjutkan, Anda menyetujui penggunaan identitas Google terverifikasi untuk membuat atau mengakses akun pelamar BMC Recruitment.</p></div></ApplicantAuthLayout>;
+  return <ApplicantAuthLayout variant="login" title="Login pelamar" description="Masuk untuk mengakses akun recruitment Anda."><div className="grid gap-5"><div className="applicant-google-button flex min-h-11 w-full justify-center overflow-hidden" ref={googleButtonRef} />{loading && <p className="text-center text-sm text-muted">Memproses login Google...</p>}{feedback && <AuthNotice error>{feedback}</AuthNotice>}<p className="text-center text-xs leading-5 text-muted">Dengan melanjutkan, Anda menyetujui penggunaan identitas Google terverifikasi untuk membuat atau mengakses akun pelamar BMC Recruitment.</p></div></ApplicantAuthLayout>;
 }

@@ -7,14 +7,15 @@ import logoWithText from "../../assets/logobmcbg1.png";
 interface SiteNavbarProps {
   activePage?: "recruitment" | "faq";
   homeHref?: string;
+  recruitmentHref?: string;
 }
 
-export function SiteNavbar({ activePage, homeHref = "#top" }: SiteNavbarProps) {
+export function SiteNavbar({ activePage, homeHref = "#top", recruitmentHref }: SiteNavbarProps) {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const closeMenu = () => setMenuOpen(false);
   const navItems = [
-    { key: "recruitment" as const, label: t("recruitment"), href: homeHref === "#top" ? "#recruitment" : "/#recruitment" },
+    { key: "recruitment" as const, label: t("recruitment"), href: recruitmentHref ?? (homeHref === "#top" ? "#recruitment" : "/#recruitment") },
     { key: "faq" as const, label: t("faq"), href: "/tanya-jawab" },
   ];
 

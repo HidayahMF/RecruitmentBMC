@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Save } from "lucide-react";
 import { ApplicantAuthLayout } from "@/applicant/components/ApplicantAuthLayout";
-import { applicantApi, type ApplicantApplication, type ApplicantDraft } from "@/applicant/services/applicantApi";
+import { applicantApi, type ApplicantApplication, type ApplicantDraft, type ApplicantRecruitment } from "@/applicant/services/applicantApi";
 import type { Recruitment, RecruitmentStatus } from "@/components/RecruitmentCard";
 import { localizedRecruitmentValue } from "@/components/RecruitmentCard";
 import { useLanguage } from "@/lib/i18n";
@@ -49,17 +49,28 @@ export function ApplicantApplicationPage({ item, status, recruitmentId }: Props)
   const [feedback, setFeedback] = React.useState("");
   const [error, setError] = React.useState("");
   const [recruitmentNotFound, setRecruitmentNotFound] = React.useState(false);
-  const title = item ? localizedRecruitmentValue(item, "title", language) : undefined;
-  const knownRecruitment = Boolean(item);
+  const [loadedRecruitment, setLoadedRecruitment] = React.useState<ApplicantRecruitment | null>(null);
+  const recruitmentItem = item ?? (loadedRecruitment ? {
+    id: loadedRecruitment.id,
+    title: loadedRecruitment.title,
+    status: loadedRecruitment.status,
+    recruitmentDate: loadedRecruitment.application_start_at ?? undefined,
+    deadline: loadedRecruitment.application_end_at ?? undefined,
+    position: loadedRecruitment.position ?? undefined,
+    location: loadedRecruitment.location ?? undefined,
+  } : undefined);
+  const title = recruitmentItem ? localizedRecruitmentValue(recruitmentItem, "title", language) : undefined;
+  const knownRecruitment = Boolean(recruitmentItem);
 
   React.useEffect(() => {
     let alive = true;
     applicantApi.getApplication(recruitmentId).then((result) => {
       if (!alive) return;
+      setLoadedRecruitment(result.recruitment);
       setExisting(result.application);
       setDraft(safeDraft(result.application?.draft));
-      const start = Date.parse(result.recruitment.application_start_at);
-      const end = Date.parse(result.recruitment.application_end_at);
+      const start = result.recruitment.application_start_at ? Date.parse(result.recruitment.application_start_at) : Number.NaN;
+      const end = result.recruitment.application_end_at ? Date.parse(result.recruitment.application_end_at) : Number.NaN;
       setRecruitmentActive(result.recruitment.status === "active" && Number.isFinite(start) && Number.isFinite(end) && start <= Date.now() && end > Date.now());
     }).catch((requestError) => {
       if (!alive) return;
@@ -73,7 +84,7 @@ export function ApplicantApplicationPage({ item, status, recruitmentId }: Props)
       setError(requestError instanceof Error ? requestError.message : "Lamaran tidak dapat dimuat.");
     }).finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
-  }, [knownRecruitment, recruitmentId]);
+  }, [recruitmentId]);
 
   const updateSection = (value: string) => {
     const key: StepKey = steps[step].key;
@@ -123,5 +134,5 @@ function ApplicationShell({ title, children }: { title?: string; children: React
 }
 
 function UnavailableApplication({ notFound = false }: { notFound?: boolean }) {
-  return <ApplicationShell><div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">{notFound ? "Recruitment tidak ditemukan atau belum tersedia." : "Recruitment ini belum tersedia untuk dilamar. Status atau periode pendaftaran belum aktif."}</div><a href="/#recruitment" className="mt-5 inline-flex text-sm font-semibold text-brand">Kembali ke recruitment</a></ApplicationShell>;
+  return <ApplicationShell><div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">{notFound ? "Recruitment tidak ditemukan atau belum tersedia." : "Recruitment ini belum tersedia untuk dilamar. Status atau periode pendaftaran belum aktif."}</div><a href="/recruitment" className="mt-5 inline-flex text-sm font-semibold text-brand">Kembali ke recruitment</a></ApplicationShell>;
 }
